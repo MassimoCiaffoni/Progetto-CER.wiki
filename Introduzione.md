@@ -36,7 +36,7 @@ Un modo effettivo per aumentare le performance di operazioni matriciali è attra
 ![CPU vs GPU](https://qph.fs.quoracdn.net/main-qimg-ee7d4757d5c7cdd1105f9e4aa267db22) <p> __Fig 1.3__: Differenze tra le architetture della CPU e GPU
 <br><br> 
 
-A differenza della CPU la GPU presenta una struttura diversa per quanto riguarda la memoria: ad ogni thread viene assegnato un registro e una memoria locale. I thread poi sono raggruppati in blocchi i quali possono accedere ad un area di memoria condivisa. Nonostante l'elevato parallelismo di istruzioni la GPU , per ogni singolo calcolo in migliaia di ALU, deve accedere ai registri o alla memoria condivisa per leggere e archiviare i risultati del calcolo intermedio. Poiché la GPU esegue calcoli più paralleli sulle sue migliaia di ALU, spende anche proporzionalmente più energia nell'accesso alla memoria.
+A differenza della CPU la GPU presenta una struttura diversa per quanto riguarda la memoria: ad ogni thread viene assegnato un registro e una memoria locale. I thread poi sono raggruppati in blocchi i quali possono accedere ad un area di memoria condivisa. Nonostante l'elevato parallelismo di istruzioni la GPU , per ogni singolo calcolo in migliaia di ALU, deve accedere ai registri o alla memoria condivisa per leggere e archiviare i risultati del calcolo intermedio. Poiché la GPU esegue più calcoli paralleli sulle sue migliaia di ALU, spende anche proporzionalmente più energia nell'accesso alla memoria.
 <br> <br>
 ![Esempio di GPU](https://qph.fs.quoracdn.net/main-qimg-fbbbcb17b7732e20d2658d5e76023beb) <p> __Fig 1.4__: Esempio di calcolo in una GPU su una rete neurale
 <br> <br> <br>
