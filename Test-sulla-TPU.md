@@ -1,1 +1,0 @@
-# 5 Test sulla TPU
