@@ -13,19 +13,17 @@ Una Tensor Processor Unit (TPU) è un accelleratore IA sviluppato da Google spec
 
 Per comprendere il funzionamento delle TPU dobbiamo capire che cos'è il deep learning e le reti neurali. Il deep-learning è una sotto-branca del machine learning che rappresenta e trasforma i dati attraverso l'utilizzo di layer successivi, con rappresentazioni sempre più significative. Nel deep learning queste rappresentazioni a layer sono apprese (quasi sempre) tramite modelli matematici chiamati reti neurali. Le reti neurali permettono di trasformare i dati andando ad effettuare delle operazioni su dei tensori. Ogni neurone della rete neurale effettua delle operazioni che possiamo riassumere in questo modo:
 * Moltiplico un dato di input (x) con un peso (w) 
-* Sommo i risultati dei neuroni in modo da rappresentare lo stato dei neuroni in un singolo valore
+* Sommo i risultati dei neuroni in modo da rappresentare il loro stato in un singolo valore
 * Applico una funzione di attivazione (f) per modulare l'attività dei miei neuroni artificiali
  ![fig 1.1 Operazioni di una rete neurale](https://storage.googleapis.com/gweb-cloudblog-publish/original_images/Calculations_in_Neural_Networkgh5w.GIF) <p> __Fig 1.1__:Operazioni di una rete neurale </p>
 
-Questa sequenza di moltiplicazioni ed addizioni possono essere scritte attraverso moltiplicazioni matriciali. Gli output di questa moltiplicazione matriciale vengono quindi ulteriormente elaborati da una funzione di attivazione. Anche quando si lavora con architetture di modelli di reti neurali molto più complesse, moltiplicare le matrici è spesso la parte più intensiva dal punto di vista computazionale dell'esecuzione.
+Questa sequenza di moltiplicazioni ed addizioni possono essere effettuate attraverso moltiplicazioni matriciali. Gli output di questa moltiplicazione matriciale vengono quindi ulteriormente elaborati da una funzione di attivazione. Anche quando si lavora con architetture di modelli di reti neurali molto più complesse, moltiplicare le matrici è spesso la parte più intensiva dal punto di vista computazionale dell'esecuzione.
 Queste operazioni matematiche possono essere effettuate sia tramite CPU che tramite GPU.
 
 ### CPU
-La CPU è un processore general purpose la cui caratteristica principale è la sua flessibilità nel ....
-È possibile utilizzare 
-La CPU è una macchina scalare, dunque processa le istruzioni uno step alla volta. Nonostante la CPU possa avere una velocità di clock dell'ordine dei GHz e sia possibile effettuare le operazioni in parallelo grazie alle tecniche di pipeline, il tempo di esecuzione di operazioni matriciali è ancora molto alto. È comunque possibile utilizzare la CPU per effettuare operazioni su un numero limitato di dati.
-
-![Esempio di CPU ](https://qph.fs.quoracdn.net/main-qimg-96302962031a0a23ecf34b868d194161)
+La CPU è un processore general purpose la cui caratteristica principale è la sua flessibilità nell'eseguire molte tipologie di istruzioni.La CPU è una macchina scalare, dunque processa le istruzioni uno step alla volta. Infatti la CPU immagazzina i risultati delle operazioni all'interno della sua memoria (i registri o la cache L1) per ogni singola istruzione. Questo frequente accesso alla memoria va a diminuire le prestazioni andando a creare una bottleneck. Ad esempio, se consideriamo le operazioni all'interno di una rete neurale, nonostante le operazioni siano facilmente prevedibili,ogni ALU (Arithmetic Logic Unit, che si occupa di effettuare le operazioni di moltiplicazione e addizione) può eseguire le istruzioni una alla volta, accedendo alla memoria ad ogni ciclo, limitando il througput e consumando molta energia. Nonostante la CPU possa avere una velocità di clock dell'ordine dei GHz e sia possibile effettuare le operazioni in parallelo grazie alle tecniche di pipeline, il tempo di esecuzione di operazioni matriciali è ancora molto alto e dunque il suo utilizzo è limitato a casi in cui sono utilizzati piccoli dataset.
+<br> <br> <br> <br>
+![Esempio di CPU ](https://qph.fs.quoracdn.net/main-qimg-96302962031a0a23ecf34b868d194161) <p> __Fig 1.2__:Esempio di funzionamento di una CPU 
 
 ### GPU
 
@@ -45,7 +43,7 @@ Tale architettura, dunque, aumenta in maniera molto efficace la velocità di ese
 ![Esempio TPU](https://qph.fs.quoracdn.net/main-qimg-9ecde3fc6d69116db89aacd83bdf15e5)
 
 ## 1.3 CPU vs GPU vs TPU
-Facendo un confronto tra le tre architetture descritte in precedenza è possibile notare diverse differenze
+Facendo un confronto tra le tre architetture descritte in precedenza è possibile notare delle differenze
 
 ### Architettura della memoria
 
