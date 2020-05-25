@@ -24,9 +24,16 @@ Queste operazioni matematiche possono essere effettuate sia tramite CPU che tram
 
 La CPU è una macchina scalare, dunque processa le istruzioni uno step alla volta. Nonostante la CPU possa avere una velocità di clock dell'ordine dei GHz e sia possibile effettuare le operazioni in parallelo grazie alle tecniche di pipeline, il tempo di esecuzione di operazioni matriciali è ancora molto alto. È comunque possibile utilizzare la CPU per effettuare operazioni su un numero limitato di dati.
 
+![Esempio di CPU ](https://qph.fs.quoracdn.net/main-qimg-96302962031a0a23ecf34b868d194161)
+
 ### GPU
 
 Un modo effettivo per aumentare le performance di operazioni matriciali è attraverso l'utilizzo di macchine vettoriali come le GPU. Le GPU permettono di effettuare migliaia di operazioni per clock cycle grazie all'uso di diversi core.
+
+
+![GPU vs TPU](https://qph.fs.quoracdn.net/main-qimg-ee7d4757d5c7cdd1105f9e4aa267db22)
+
+![Esempio di GPU](https://qph.fs.quoracdn.net/main-qimg-fbbbcb17b7732e20d2658d5e76023beb)
 
 
 ### TPU 
@@ -34,8 +41,14 @@ Un modo effettivo per aumentare le performance di operazioni matriciali è attra
 Le operazioni sui dati di una rete neurale sono solitamente operazioni matriciali. Dunque un ulteriore modo per aumentare le performance è costruire una macchina matriciale per effettuare tali operazioni. La TPU infatti è costituita da delle MXU (matrix unit) le quali permettono di processare fino a centinaia di migliaia di operazioni in un singolo clock cycle.
 Tale architettura, dunque, aumenta in maniera molto efficace la velocità di esecuzione delle moltiplicazioni matriciali che avvengono nei diversi layer delle reti neurali.
 
+![Esempio TPU](https://qph.fs.quoracdn.net/main-qimg-9ecde3fc6d69116db89aacd83bdf15e5)
 
-Dunque andando ad elencare le primitive computazionali delle CPU , GPU e TPU abbiamo:
+## 1.3 CPU vs GPU vs TPU
+Facendo un confronto tra le tre architetture descritte in precedenza è possibile notare diverse differenze
+
+
+
+![Differenze system memory archtecture](https://iq.opengenus.org/content/images/2018/11/cgt_1.jpg)
 
 
 ![Differenza di dati CPU , GPU, TPU](https://iq.opengenus.org/content/images/2018/11/cgt_2.jpg) <p> __Fig 1.2__:Primitive computazionali </p>
@@ -44,8 +57,10 @@ Dunque andando ad elencare le primitive computazionali delle CPU , GPU e TPU abb
 * GPU: 1 X N data unit
 * TPU: N X N data unit
 
-Comparando il numero di operazioni per cycle : 
+Comparando il numero di operazioni per cycle
 
 <table><tbody><td></td></td><td>Operations per cycle</td></tr><tr><td>CPU</td><td>a few</td></tr><tr><td>GPU</td><td>tens of thousands</td></tr><tr><td>TPU</td><td>hundreds of thousands, up to 128K</td></tr></tbody></table>
+
+
 
 
