@@ -36,3 +36,5 @@ Abbiamo mostrato le basi di funzionamento di una rete neurale, ora affrontiamo n
 
 questa animazione rappresenta il flow delle oprerazioni che effettua il modello ML a 3 imput e un layer da 2 neuroni visto in precedenza: Questa sequenza di moltiplicazioni ed addizioni possono essere effettuate attraverso moltiplicazioni matriciali.
 Data la sua natura sequenziale e, una cpu che lavora dovrà effettuare una quantità di calcoli e di accessi in memoria molto elevata, se avessimo a disposizione un architettura che lavora a livello matriciale e non con singole operazioni potremmo eseguire questo task in maniera molto più efficiente.
+Un esempio che mostra l'importanza di avere una capacità di calcolo efficiente la possiamo osservare nella rete neurale utilizzata per risolvere il task [BipedalWalker-v2](https://gym.openai.com/envs/BipedalWalkerHardcore-v2/)
+![very big neural network](https://1.bp.blogspot.com/-tiQpdUlaRgw/XWfqggww6GI/AAAAAAAAEmE/42XO7B9zsu4728qp3M-39JG-F9pbSf4OwCLcBGAs/s1600/unnamed.png)
