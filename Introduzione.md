@@ -1,8 +1,8 @@
 
 ***
-# 1 Introduzione 
+# 2 Introduzione alla TPU
 
-## 1.1 Che cosa è una TPU
+## 2.1 Che cosa è una TPU
 
 Una Tensor Processor Unit (TPU) è un accelleratore IA sviluppato da Google specializzato nel risolvere problemi di deep learning. Essa è costituita da un circuito ASIC (application specific integreted circuit), un circuito integrato special purpose progettato per la risoluzione e accelerazione di compiti di intelligenza artificiale. La specificità  della progettazione degli ASIC, focalizzata sulla risoluzione di un unico problema, consente di raggiungere delle prestazioni in termini di velocità  di processamento e consumo elettrico difficilmente ottenibili con l’uso di soluzioni più generiche (general purpose).
  ![Fig 1.0 Google Cloud TPU](https://miro.medium.com/proxy/1*0vvNdP5vhsAy2RXeBblQog.png) <p> __Fig 1.0__: Google Cloud TPU <p>
@@ -10,7 +10,7 @@ Una Tensor Processor Unit (TPU) è un accelleratore IA sviluppato da Google spec
 
 
 
-## 1.2 Why TPU?
+## 2.2 Why TPU?
 
 Per comprendere il funzionamento delle TPU dobbiamo capire che cos'è il deep learning e le reti neurali. Il deep-learning è una sotto-branca del machine learning che rappresenta e trasforma i dati attraverso l'utilizzo di layer successivi, con rappresentazioni sempre più significative. Nel deep learning queste rappresentazioni a layer sono apprese (quasi sempre) tramite modelli matematici chiamati reti neurali. Le reti neurali permettono di trasformare i dati andando ad effettuare delle operazioni su dei tensori. Ogni neurone della rete neurale effettua delle operazioni che possiamo riassumere in questo modo:
 * Moltiplico un dato di input (x) con un peso (w) 
@@ -48,7 +48,7 @@ Questo è il motivo per cui la TPU può raggiungere un elevato throughput comput
 <br> <br><br>
 ![Esempio TPU](https://qph.fs.quoracdn.net/main-qimg-9ecde3fc6d69116db89aacd83bdf15e5) <p>__Fig 1.5__: Esempio di calcolo di una TPU su una rete neurale
 
-## 1.3 CPU vs GPU vs TPU
+## 2.3 CPU vs GPU vs TPU
 Facendo un confronto tra le tre architetture descritte in precedenza è possibile notare delle differenze
 
 <br><br><br><br>
