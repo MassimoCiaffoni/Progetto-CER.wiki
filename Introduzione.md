@@ -21,7 +21,8 @@ Questa sequenza di moltiplicazioni ed addizioni possono essere scritte attravers
 Queste operazioni matematiche possono essere effettuate sia tramite CPU che tramite GPU.
 
 ### CPU
-
+La CPU è un processore general purpose la cui caratteristica principale è la sua flessibilità nel ....
+È possibile utilizzare 
 La CPU è una macchina scalare, dunque processa le istruzioni uno step alla volta. Nonostante la CPU possa avere una velocità di clock dell'ordine dei GHz e sia possibile effettuare le operazioni in parallelo grazie alle tecniche di pipeline, il tempo di esecuzione di operazioni matriciali è ancora molto alto. È comunque possibile utilizzare la CPU per effettuare operazioni su un numero limitato di dati.
 
 ![Esempio di CPU ](https://qph.fs.quoracdn.net/main-qimg-96302962031a0a23ecf34b868d194161)
@@ -46,10 +47,14 @@ Tale architettura, dunque, aumenta in maniera molto efficace la velocità di ese
 ## 1.3 CPU vs GPU vs TPU
 Facendo un confronto tra le tre architetture descritte in precedenza è possibile notare diverse differenze
 
+### Architettura della memoria
+
 
 
 ![Differenze system memory archtecture](https://iq.opengenus.org/content/images/2018/11/cgt_1.jpg)
 
+
+### Primitive computazionali
 
 ![Differenza di dati CPU , GPU, TPU](https://iq.opengenus.org/content/images/2018/11/cgt_2.jpg) <p> __Fig 1.2__:Primitive computazionali </p>
 
@@ -57,7 +62,9 @@ Facendo un confronto tra le tre architetture descritte in precedenza è possibil
 * GPU: 1 X N data unit
 * TPU: N X N data unit
 
-Comparando il numero di operazioni per cycle
+### Performance
+
+Comparando il numero di operazioni per cycle abbiamo visto che
 
 <table><tbody><td></td></td><td>Operations per cycle</td></tr><tr><td>CPU</td><td>a few</td></tr><tr><td>GPU</td><td>tens of thousands</td></tr><tr><td>TPU</td><td>hundreds of thousands, up to 128K</td></tr></tbody></table>
 
