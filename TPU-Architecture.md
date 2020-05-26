@@ -11,7 +11,7 @@ La TPU include diverse unità computazionali:
 
 * **Matrix Multiplier Unit (MXU)**:una struttura costituita da 65.536 unità moltiplicative ed additive ad 8-bit per il calcolo matriciale
 * **Buffer Unificato(UB)**:24MB di SRAM utilizzati come registri
-* **Unità di attivazione(AU)**:Effettua le operazioni non lineari di attivazione dell'acc
+* **Unità di attivazione(AU)**:Effettua le operazioni non lineari di attivazione 
 
 La TPU è progettata in modo tale che si colleghi a un sistema host il quale scaricherà i dati e le istruzioni da calcolare sull'acceleratore. Il server host invia  le istruzioni direttamente alla TPU per l'esecuzione, in modo tale che non debba prelevare le istruzioni. I risultati successivamente vengono restituiti all'host tramite la stessa interfaccia. Con questo modello, l'acceleratore può velocizzare le operazioni a matrice lunghe e costose, mentre l'host gestisce tutto il resto. <br><br>
 La **Host Interface** si connette alla macchina di controllo tramite PCIe. 
