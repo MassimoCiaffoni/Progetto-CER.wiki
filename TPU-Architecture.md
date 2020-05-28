@@ -56,7 +56,6 @@ working in progress..........
 
 
 ![](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi2.png)
-![](https://i.ibb.co/KKL18PK/stylostic-array.png)
 
 ## 3.2 Cloud TPU
 
@@ -70,13 +69,11 @@ Gli host recuperano i dati dal file system o dalla memoria locale, eseguono dei 
 
 ### 3.2.1 TPU configurations
 Le TPU sono disponibili nei Google data centers in due diverse configurazioni:
-
 * **Single Device TPUs:** In tale configurazione è presente un solo dispositivo TPU 
 
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch1-device.png?hl=it)
 
 Per i TPU a dispositivo singolo i chip sono interconnessi sul dispositivo in modo tale che la comunicazione tra i chip non richiede CPU host o risorse di rete host.
-
 * **TPU pods:** Una configurazione pod TPU presenta più dispositivi TPU collegati tra loro tramite una connessione di rete ad alta velocità dedicata. Gli host nel nodo TPU distribuiscono i carichi di lavoro di apprendimento automatico su tutti i dispositivi TPU.
 
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch1-pod.png?hl=it)
@@ -86,16 +83,16 @@ In un pod TPU, i chip sono interconnessi sul dispositivo in modo che la comunica
 
 
 ### 3.2.2 TPU versions
-Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni versione definisce l'architettura per ciascun core TPU, la quantità di memoria ad alta larghezza di banda (HBM) per ciascun core, le interconnessioni tra i core su ciascun dispositivo TPU e le interfacce di rete disponibili per la comunicazione tra dispositi.
+Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni versione definisce l'architettura per ciascun core TPU, la quantità di memoria ad alta larghezza di banda (HBM) per ciascun core, le interconnessioni tra i core su ciascun dispositivo TPU e le interfacce di rete disponibili per la comunicazione tra dispositi. In particolare sono due le versioni attualmente utilizzate:
 
-1. TPU v2:
-* 8 GiB di HBM per ogni core in TPU
-* Una MXU per ogni core TPU
-* Fino a 512 core TPU totali e 4 TiB di memoria totale in un pod TPU
-2. TPU v3:
-* 16 GiB di HBM per ogni core in TPU
-* Due MXU per ogni core TPU
-* Fino a 2048 core TPU totali e 32 TiB di memoria totale in un Pod TPU
+1) TPU v2:
+ * 8 GiB di HBM per ogni core in TPU
+ * Una MXU per ogni core TPU
+ * Fino a 512 core TPU totali e 4 TiB di memoria totale in un pod TPU
+2) TPU v3:
+ * 16 GiB di HBM per ogni core in TPU
+ * Due MXU per ogni core TPU
+ * Fino a 2048 core TPU totali e 32 TiB di memoria totale in un Pod TPU
 
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch4.png?hl=it)
 
