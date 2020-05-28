@@ -1,5 +1,7 @@
 # 3 TPU Architecture
 
+
+## 3.1 Hardware Architecture
 La figura 3.1 mostra il diagramma a blocchi di una TPU. <br> <br>
 
 ![Architettura di una TPU](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi1.jpg)
@@ -36,7 +38,7 @@ Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<b
 **8.** Le attivazioni dell'ultimo livello vengono rinviate al computer host<br>
 <br>
 
-## 3.1 Il systolic array 
+#3.1.1 Il systolic array 
 
 Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate systolic array. Le CPU ,essendo processori di uso generale, sono progettati per eseguire quasi tutti i calcoli. Per implementare questa generalità, le CPU memorizzano i valori nei registri e un programma indica alle Aritmetic Logic Unit (ALU) quali registri leggere, l'operazione da eseguire e il registro in cui inserire il risultato.Dunque un programma è costituito da una sequenza di queste operazioni di lettura/scrittura. Tutte queste funzionalità che supportano la generalità (registri, ALU e controllo programmato) hanno costi in termini di potenza e area del chip. ..........
 
@@ -58,8 +60,15 @@ working in progress..........
 
 ## 3.2? Instruction set?
 
-## 3.2 Software Architecture 
+## 3.2 Cloud TPU
 
+Le Cloud TPU consentono di eseguire elevati carichi di lavoro di apprendimento automatico sull'hardware dell'acceleratore TPU di Google utilizzando TensorFlow.
+Un singolo dispositivo TPU Cloud è composto da quattro chip, ognuno dei quali ha due core TPU che contengono un'unità a matrice multipla (MXU) progettate per accelerare i programmi dominati da moltiplicazioni e convoluzioni di matrice. I programmi che impiegano una parte considerevole del loro tempo di esecuzione eseguendo moltiplicazioni di matrice sono in genere adatti al Cloud TPU. 
+Ognuno degli 8 core della Cloud TPU è collegato ad uno o più un host (CPU). <br>
+Gli host recuperano i dati dal file system o dalla memoria locale, eseguono qualsiasi processo di preelaborazione dei dati e quindi trasferiscono i dati preelaborati sui core TPU. Consideriamo queste tre fasi della gestione dei dati eseguite dall'host individualmente e ci riferiamo alle fasi come: 1) Archiviazione, 2) Preelaborazione, 3) Trasferimento
+
+
+![](https://cloud.google.com/tpu/docs/images/inceptionv3onc--tpus.png?hl=it)
 
 
 
