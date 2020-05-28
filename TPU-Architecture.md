@@ -79,6 +79,9 @@ Per i TPU a dispositivo singolo i chip sono interconnessi sul dispositivo in mod
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch1-pod.png?hl=it)
 
 In un pod TPU, i chip sono interconnessi sul dispositivo in modo che la comunicazione tra chip non richieda risorse di rete host o CPU host. Inoltre, ciascuno dei dispositivi TPU in un pod TPU è collegato l'uno all'altro tramite reti ad alta velocità dedicate che non richiedono nemmeno CPU host o risorse di rete host.
+
+
+![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch5-v2pod-slices.png?hl=it)
    
 
 
