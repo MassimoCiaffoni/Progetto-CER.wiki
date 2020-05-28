@@ -38,7 +38,7 @@ Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<b
 **8.** Le attivazioni dell'ultimo livello vengono rinviate al computer host<br>
 <br>
 
-#3.1.1 Il systolic array 
+#### 3.1.1 Il systolic array 
 
 Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate systolic array. Le CPU ,essendo processori di uso generale, sono progettati per eseguire quasi tutti i calcoli. Per implementare questa generalità, le CPU memorizzano i valori nei registri e un programma indica alle Aritmetic Logic Unit (ALU) quali registri leggere, l'operazione da eseguire e il registro in cui inserire il risultato.Dunque un programma è costituito da una sequenza di queste operazioni di lettura/scrittura. Tutte queste funzionalità che supportano la generalità (registri, ALU e controllo programmato) hanno costi in termini di potenza e area del chip. ..........
 
