@@ -2,7 +2,11 @@
 ***
 # 2 Introduzione alla TPU
 
-Una **Tensor Processor Unit (TPU)** è un accelleratore IA sviluppato da Google specializzato nel risolvere problemi di deep learning. Essa è costituita da un **circuito ASIC (application specific integreted circuit)**, un circuito integrato special purpose progettato per la risoluzione e accelerazione di compiti di intelligenza artificiale. La specificità  della progettazione degli ASIC, focalizzata sulla risoluzione di un unico problema, consente di raggiungere delle prestazioni in termini di velocità  di processamento e consumo elettrico difficilmente ottenibili con l’uso di soluzioni più generiche (general purpose).
+Una **Tensor Processor Unit (TPU)** è un accelleratore IA sviluppato da Google specializzato nel risolvere problemi di deep learning.<br>
+La decisione di costruire un’architettura così specifica deriva dal fatto che  in questo periodo storico siamo arrivati al limite dell’efficienza di un processore: infatti la [legge di Moore](https://it.wikipedia.org/wiki/Legge_di_Moore) per la quale la **complessità di un microprocessore raddoppia dopo 18 mesi** si scontra con il limite fisico della grandezza dei transistor, che nelle prossime soluzioni arriveranno anche ai **5nm** dell’architettura **ZEN 4 di AMD**.<br>
+I limiti prestazionali delle soluzioni single core sono già state raggiunte verso il **2003** con i processori **Intel Core Duo**, successivamente per aumentare le prestazioni di una cpu si è puntato alle soluzioni multicore. Con il continuo avanzamento tecnologico e con una domanda di potenza di calcolo sempre maggiore i progettisti hanno iniziato a lavorare su architetture **DSA (Domain-specific architectures)**, cioè un processori **special Purpose** progettati per un dominio particolare, nel nostro caso il calcolo matriciale per il ML.<br>
+**L’unità TPU** è costituita da un **circuito ASIC (application specific integreted circuit)**, un circuito integrato special purpose progettato per la risoluzione e accelerazione di compiti di intelligenza artificiale.<br>
+La specificità  della progettazione degli **ASIC**, focalizzata sulla risoluzione di un unico problema, consente di raggiungere delle prestazioni in termini di velocità  di processamento e consumo elettrico difficilmente ottenibili con l’uso di soluzioni general purpose.
  ![Fig 2.0 Google Cloud TPU](https://miro.medium.com/proxy/1*0vvNdP5vhsAy2RXeBblQog.png) <p> __Fig 2.1__: Google Cloud TPU <p>
 <br> <br> <br><br> 
 
