@@ -10,7 +10,7 @@ Le istruzioni di quest'architettura sono una dozzina, le 5 principali sono:<br>
 * **Read_Host_Memory:**  Legge i dati dalla memoria della CPU  e li inserisce nella **United Buffer (UB)**<br>
 * **Read_Weights:** Legge i pesi dalla **Weight Memory** per inserirli nella **Weight FIFO** come input della **Matrix Unit(MXU)**<br>
 * **MatrixMultiply/Convolve:** manda il segnale alla **MXU** di effettuare una moltiplicazione tra matrici/vettori o elementi, o una commutazione dall' **UB** all'accumulatore.<br>
-L'operazione matriciale prende un input di dimensioni variabili pari a B*256 ; questo viene moltiplicato per un'altro input da 256x256 valori costanti , e produce come output una seconda variabile di dimensioni B*256; questa operazione impiega B cicli pipelined per essere completata.<br> 
+L'operazione matriciale prende un input di dimensioni variabili pari a Bx256 ; questo viene moltiplicato per un'altro input da 256x256 valori costanti , e produce come output una seconda variabile di dimensioni Bx256; questa operazione impiega B cicli pipelined per essere completata.<br> 
 Per esempio se in input avessimo 4 vettori di 256 elementi, il valore di B è 4, quindi ci vorrebbero 4 clock cycles per completare l'operazione <br>
 * **Activate:** Effettua la funzione non lineare del neurone artificiale, con l'opzione di utilizzare la funzione di Smigud, ReLU, tanh… I suoi input sono gli Accumulatori, mentre l'output è inviato all'UB<br>
 * **Write_Host_Memory:** Scrive i dati dall'UB alla memoria CPU dell'host.<br><br>
