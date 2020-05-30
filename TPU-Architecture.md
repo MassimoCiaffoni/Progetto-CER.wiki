@@ -104,26 +104,42 @@ Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<b
 **8.** Le attivazioni dell'ultimo livello vengono rinviate al computer host<br>
 <br>
 
-### 3.3.1 Il systolic array 
+### 3.3.1 systolic array 
 
-Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate **systolic array**. La scelta del nome deriva dal fatto che i dati scorrono attraverso il chip ad ondate, ricordando il modo in cui il cuore pompa il sangue. Il particolare tipo di array sistolico nella MXU è **ottimizzato per la potenza e l'efficienza dell'esecuzione delle moltiplicazioni di matrice** e non è adatto per il calcolo per scopi generici. Le CPU ,infatti ,essendo processori di uso generale sono progettate per eseguire quasi tutti i calcoli. Per implementare questa generalità, le CPU memorizzano i valori nei registri e un programma indica alle ALU quali registri leggere, l'operazione da eseguire e il registro in cui inserire il risultato. Dunque un programma è costituito da una sequenza di queste operazioni di lettura/scrittura. Tutte queste funzionalità che supportano la generalità (registri, ALU e controllo programmato) hanno costi in termini di potenza e area del chip. Per una MXU, tuttavia, **la moltiplicazione della matrice riutilizza entrambi gli ingressi più volte durante la produzione dell'output**. Possiamo leggere ogni valore di input una volta, ma utilizzarlo per molte operazioni diverse **senza memorizzarlo in un registro**. Le ALU spazialmente adiacenti sono collegate fra loro ed effetuano solo operazioni di moltiplicazione ed addizione in schemi fissi, il che semplifica il loro design.
+Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate **systolic array**.<br> 
+L’idea di systolic array non è nuovo nella storia delle architetture, infatti fu ideato da H.T Kung [già nel 1982](http://www.eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf).<br>
+l’idea generale che c’è dietro ad esso è quella di creare un hardware altamente specializzato per completare un grande numero di **moltiplicazioni ed addizioni in parallelo**, questo approccio come già spiegato è particolarmente utile per accelerare le operazioni che avvengono nei sistemi deep learning.<br>
+Le classiche CPU memorizzano i valori nei registri e un programma indica alle ALU:
+* quali registri leggere
+* l'operazione da eseguire
+* il registro in cui inserire il risultato.<br>
+
+Un programma sarà quindi costituito da una sequenza di queste operazioni di lettura/scrittura, dove ogni accesso alla memoria risulta costoso in termini di tempo, ma anche di potenza ed area occupata dal chip.<br>
+Il vantaggio di una MXU è quella di **riutilizzare entrambi gli ingressi più volte durante la produzione degli output**; questo comportamento, mostrato in Fig. 3.9, di fatto evita che l’architettura perda tempo per accedere al contenuto dei registri ad ogni ciclo. Le ALU spazialmente adiacenti sono collegate fra loro ed effettuano solo operazioni di moltiplicazione ed addizione in schemi fissi, il che semplifica il loro design.<br>
+
 
 ![](https://storage.googleapis.com/gweb-cloudblog-publish/images/tpu-17u39j.max-500x500.PNG)  <p>__Fig 3.9__: Differenze di calcolo tra CPU e TPU </p>
 <br>
 
 
 
-In generale un sistema sistolico consiste in un set di celle interconnesse chiamate "processing elements" (PE),ognuna delle quali può effettuare delle semplici operazioni. Le informazioni fluiscono direttamente nelle celle in maniera simile ai sistemi pipeline;infatti i sistemi sitolici sono simili a tali sistemi,ma diversi in alcune caratteristiche. Gli array sistolici possono essere bidimensionali e il flusso di dati può essere elaborato con diverse velocità e in diverse direzioni. A differenza dei sistemi pipeline, dove fluiscono solo i risultati, in un sistema sistolico fluiscono sia i risultati che gli input. Il flusso di dati negli array sistolici semplifica la logica di controllo ma non permette alle singole PE di andare in stallo, dunque se la larghezza di banda è insufficiente, l'intero array deve arrestarsi.
+In generale un sistema sistolico consiste in un set di celle **hard wired** chiamate "processing elements" (PE),ognuna delle quali può effettuare delle semplici operazioni. Le informazioni fluiscono direttamente nelle celle in maniera simile ai sistemi pipeline; infatti i sistemi sistolici sono simili a tali sistemi, ma diversi in alcune caratteristiche.<br>
+Gli **array sistolici** possono essere bidimensionali ed il flusso di dati può essere elaborato con diverse velocità e in diverse direzioni, quindi all'interno di essi fluiranno sia gli input che i risultati(Fig 3.10).<br>
+Al contrario, in un **sistema pipeline** possono fluire solo i risultati.<br>
+Il flusso di dati negli array sistolici semplifica la logica di controllo ma non permette alle singole PE di andare in stallo, dunque se la larghezza di banda è insufficiente, l'intero array deve arrestarsi.
 
-![](https://www.telesens.co/wp-content/uploads/2018/09/img_5ba82bde783ad.png)
+![Systolic Array](https://www.telesens.co/wp-content/uploads/2018/09/img_5ba82bde783ad.png)<p>__Fig 3.10 :__ Flusso di dati all'interno di un Systolic Array</p>
 
-All'interno della TPU un systolic array contiene fino a 256 × 256 = 65.536 ALU totali. Ciò significa che un TPU può elaborare 65.536 moltiplicazioni e addizioni di interi a 8 bit ogni ciclo. Durante l'esecuzione di questa enorme matrice moltiplicata, tutti i risultati intermedi vengono passati direttamente tra le 64K ALU senza alcun accesso alla memoria, riducendo significativamente il consumo energetico e aumentando la produttività. Poiché la TPU funziona a 700 MHz, essa può calcolare fino ad un totale di 92TFlops di operazioni. 
-In confronto, una tipica CPU RISC può eseguire solo una o due operazioni aritmetiche per istruzione e le GPU possono eseguire migliaia di operazioni per istruzione. Con la TPU, un singolo ciclo di un'istruzione può richiamare centinaia di migliaia di operazioni. 
+All'interno della TPU ingegnerizzata da Google, un systolic array contiene fino a **256 × 256 = 65.536 ALU** totali. Ciò significa che un TPU può elaborare **65.536 moltiplicazioni e addizioni** di interi a 8 bit ogni ciclo.<br>
+Durante l'esecuzione di questa enorme matrice moltiplicata, tutti i risultati intermedi vengono passati direttamente tra le **64K ALU** senza alcun accesso alla memoria, riducendo significativamente il consumo energetico e aumentando la produttività. Poiché la **TPU** funziona a 700 MHz, essa può calcolare fino ad un totale di **92TFlops** di operazioni.<br><br>
+In confronto, una tipica **CPU RISC può eseguire solo una o due operazioni** aritmetiche per istruzione e le **GPU possono eseguire migliaia di operazioni** per istruzione. Con la **TPU, un singolo ciclo di un'istruzione può richiamare centinaia di migliaia di operazioni**.
+Questo vantaggio si riflette oltre che in termini prestazionali, anche in un vantaggio di consumi, infatti una TPU migliora il rapporto performance-per-watt di **83 volte** rispetto ad una CPU e **29 volte** rispetto ad una GPU.<br>
+![confronto Performance-per-Watt](https://storage.googleapis.com/gweb-cloudblog-publish/images/tpu-3gpcs.max-1200x1200.PNG)<p>__Fig 3.11 :__ confronto del rapporto di performance-per-watt tra CPU-GPU-FPU in scala logaritmica</p>
 
 
 <br> Vediamo nel dettaglio cosa succede all'interno della MXU:
 
-![](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi2.png) <p>__Fig 3.11 :__ Unità a matrice multipla(MXU) di una TPU
+![Unità a matrice multipla(MXU) di una TPU](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi2.png) <p>__Fig 3.12 :__ Unità a matrice multipla(MXU) di una TPU</p>
 
 
 La TPU utilizza un'architettura a peso fisso in cui i pesi sono precaricati nell'array MAC e le attivazioni vengono spostate dal buffer di memoria di attivazione. Le attivazioni si spostano orizzontalmente da sinistra a destra e le somme parziali si spostano verticalmente dall'alto verso il basso. I risultati del prodotto matriciale vengono inviati all'unità di attivazione che fornisce supporto hardware per le funzioni di attivazione comuni.
