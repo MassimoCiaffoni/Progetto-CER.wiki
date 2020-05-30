@@ -55,7 +55,7 @@ Lo schema a blocchi mostrato in figura 3.5  mostra l'architettura del software C
 * **TPU Estimator:** Gli stimatori TPU sono un insieme di API di alto livello basate sugli [Estimatori Tensorflow](https://www.tensorflow.org/guide/estimator) che semplificano la costruzione di modelli per la TPU cloud. Essi permettono di tradurre i programmi in operazioni Tensorflow.
 
 * **Tensorflow Client:** Il Client Tensorflow prende le operazioni Tensorflow e le converte in un grafo di calcolo da inviare al server.
-* **Tensorflow Server:** Un server TensorFlow viene eseguito su un server Cloud TPU. Quando il server riceve un grafo computazionale dal client, il server esegue le seguenti azioni:
+* **Tensorflow Server:** Un server TensorFlow viene eseguito su un server Cloud TPU. Quando il server riceve un grafo computazionale dal client, esegue le seguenti azioni:
 
    **1.** Carica gli input dal Cloud Storage <br>
    **2.** Partiziona il grafo in porzioni che possono essere eseguite su una TPU Cloud e quelle che devono essere eseguite 
