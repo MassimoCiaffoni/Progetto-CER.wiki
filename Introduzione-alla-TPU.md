@@ -7,7 +7,7 @@ La decisione di costruire un’architettura così specifica deriva dal fatto che
 I limiti prestazionali delle soluzioni single core sono già state raggiunte verso il **2003** con i processori **Intel Core Duo**, successivamente per aumentare le prestazioni di una cpu si è puntato alle soluzioni multicore. Con il continuo avanzamento tecnologico e con una domanda di potenza di calcolo sempre maggiore i progettisti hanno iniziato a lavorare su architetture **DSA (Domain-specific architectures)**, cioè un processori **special Purpose** progettati per un dominio particolare, nel nostro caso il calcolo matriciale per il ML.<br>
 **L’unità TPU** è costituita da un **circuito ASIC (application specific integreted circuit)**, un circuito integrato special purpose progettato per la risoluzione e accelerazione di compiti di intelligenza artificiale.<br>
 La specificità  della progettazione degli **ASIC**, focalizzata sulla risoluzione di un unico problema, consente di raggiungere delle prestazioni in termini di velocità  di processamento e consumo elettrico difficilmente ottenibili con l’uso di soluzioni general purpose.
- ![Fig 2.0 Google Cloud TPU](https://miro.medium.com/proxy/1*0vvNdP5vhsAy2RXeBblQog.png) <p> __Fig 2.1__: Google Cloud TPU <p>
+ ![Fig 2.0 Google Cloud TPU](https://miro.medium.com/proxy/1*0vvNdP5vhsAy2RXeBblQog.png) <p> __Fig 2.1__: Google Cloud TPUv2 <p>
 <br> <br> <br><br> 
 
 
