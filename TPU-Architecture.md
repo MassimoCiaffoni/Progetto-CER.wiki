@@ -46,7 +46,7 @@ Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni v
 
 ## 3.2 Software Architecture
 
-Quando si esegue un'applicazione, TensorFlow genera un **grafo di calcolo** e lo invia a un nodo TPU tramite un **segnale gRPC**. Il tipo di TPU selezionata per il nodo determina il numero di dispositivi disponibili per il carico di lavoro. Il nodo TPU **compila il grafo di calcolo e invia il programma binario** a uno o più dispositivi per l'esecuzione, infine trasmette gli input a uno o più dispositivi per il consumo.
+Quando si esegue un'applicazione, TensorFlow genera un **grafo di calcolo** e lo invia a un nodo TPU tramite un **segnale gRPC**. Il tipo di TPU selezionata per il nodo determina il numero di dispositivi disponibili per il carico di lavoro. Il nodo TPU **compila il grafo di calcolo e invia il programma binario** a uno o più dispositivi per l'esecuzione,ed infine trasmette gli input per il consumo.
 
 Lo schema a blocchi mostrato in figura 3.5  mostra l'architettura del software Cloud TPU,la quale è costituita da diversi elementi:
 
