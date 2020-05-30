@@ -39,7 +39,7 @@ Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni v
  * Due MXU per ogni core TPU
  * Fino a 2048 core TPU totali e 32 TiB di memoria totale in un Pod TPU
 
-![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch4.png?hl=it)
+![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch4.png?hl=it) __Fig 3.5__: TPU versions
 
 <br><br><br><br>
 
@@ -48,9 +48,9 @@ Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni v
 
 Quando si esegue un'applicazione, TensorFlow genera un **grafo di calcolo** e lo invia a un nodo TPU tramite un **segnale gRPC**. Il tipo di TPU selezionata per il nodo determina il numero di dispositivi disponibili per il carico di lavoro. Il nodo TPU **compila il grafo di calcolo e invia il programma binario** a uno o più dispositivi per l'esecuzione,ed infine trasmette gli input per il consumo.
 
-Lo schema a blocchi mostrato in figura 3.5  mostra l'architettura del software Cloud TPU,la quale è costituita da diversi elementi:
+Lo schema a blocchi mostrato in figura 3.6  mostra l'architettura del software Cloud TPU,la quale è costituita da diversi elementi:
 
-![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch2.png?hl=it)<p>__Fig 3.5__:Architettura software di una Cloud TPU
+![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch2.png?hl=it)<p>__Fig 3.6__:Architettura software di una Cloud TPU
 
 * **TPU Estimator:** Gli stimatori TPU sono un insieme di API di alto livello basate sugli [Estimatori Tensorflow](https://www.tensorflow.org/guide/estimator) che semplificano la costruzione di modelli per la TPU cloud. Essi permettono di tradurre i programmi in operazioni Tensorflow.
 
@@ -68,10 +68,10 @@ Lo schema a blocchi mostrato in figura 3.5  mostra l'architettura del software C
 
 
 ## 3.3 Hardware Architecture
-La figura 3.6 mostra il diagramma a blocchi di una TPU. <br> <br>
+La figura 3.7 mostra il diagramma a blocchi di una TPU. <br> <br>
 
 ![Architettura di una TPU](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi1.jpg)
- <br><br> __Fig 3.6__ : Diagram block di una TPU v1 
+ <br><br> __Fig 3.7__ : Diagram block di una TPU v1 
 
 <br>
 
@@ -90,7 +90,7 @@ Esistono 3 forme di dati che attraversano l'interfaccia PCIe: i **pesi** (DDR3),
 
 * Infine c'è il **Flusso di Controllo** il quale si occupa del controllo delle operazioni della MXU,il controllo dei pesi caricati dalla Weight FIFO o le operazioni eseguite dalla pipeline di attivazione. 
 
-![](https://miro.medium.com/max/948/1*g28tUKezuhGPU9_t-rmgmg.png)<br> __Fig 3.7__: Planimetria di una TPU
+![](https://miro.medium.com/max/948/1*g28tUKezuhGPU9_t-rmgmg.png)<br> __Fig 3.8__: Planimetria di una TPU
 <br><br>
 
 Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<br>
@@ -108,7 +108,7 @@ Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<b
 
 Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate **systolic array**. La scelta del nome deriva dal fatto che i dati scorrono attraverso il chip ad ondate, ricordando il modo in cui il cuore pompa il sangue. Il particolare tipo di array sistolico nella MXU è **ottimizzato per la potenza e l'efficienza dell'esecuzione delle moltiplicazioni di matrice** e non è adatto per il calcolo per scopi generici. Le CPU ,infatti ,essendo processori di uso generale sono progettate per eseguire quasi tutti i calcoli. Per implementare questa generalità, le CPU memorizzano i valori nei registri e un programma indica alle ALU quali registri leggere, l'operazione da eseguire e il registro in cui inserire il risultato. Dunque un programma è costituito da una sequenza di queste operazioni di lettura/scrittura. Tutte queste funzionalità che supportano la generalità (registri, ALU e controllo programmato) hanno costi in termini di potenza e area del chip. Per una MXU, tuttavia, **la moltiplicazione della matrice riutilizza entrambi gli ingressi più volte durante la produzione dell'output**. Possiamo leggere ogni valore di input una volta, ma utilizzarlo per molte operazioni diverse **senza memorizzarlo in un registro**. Le ALU spazialmente adiacenti sono collegate fra loro ed effetuano solo operazioni di moltiplicazione ed addizione in schemi fissi, il che semplifica il loro design.
 
-![](https://storage.googleapis.com/gweb-cloudblog-publish/images/tpu-17u39j.max-500x500.PNG)  <p>__Fig 3.8__: Differenze di calcolo tra CPU e TPU </p>
+![](https://storage.googleapis.com/gweb-cloudblog-publish/images/tpu-17u39j.max-500x500.PNG)  <p>__Fig 3.9__: Differenze di calcolo tra CPU e TPU </p>
 <br>
 
 
@@ -123,7 +123,7 @@ In confronto, una tipica CPU RISC può eseguire solo una o due operazioni aritme
 
 <br> Vediamo nel dettaglio cosa succede all'interno della MXU:
 
-![](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi2.png) <p>__Fig 3.10 :__ Unità a matrice multipla(MXU) di una TPU
+![](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi2.png) <p>__Fig 3.11 :__ Unità a matrice multipla(MXU) di una TPU
 
 
 La TPU utilizza un'architettura a peso fisso in cui i pesi sono precaricati nell'array MAC e le attivazioni vengono spostate dal buffer di memoria di attivazione. Le attivazioni si spostano orizzontalmente da sinistra a destra e le somme parziali si spostano verticalmente dall'alto verso il basso. I risultati del prodotto matriciale vengono inviati all'unità di attivazione che fornisce supporto hardware per le funzioni di attivazione comuni.
