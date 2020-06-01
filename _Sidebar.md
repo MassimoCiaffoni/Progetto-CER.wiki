@@ -2,6 +2,5 @@
 * [home](https://github.com/MassimoCiaffoni/Progetto-CER/wiki)
 * [Introduzione](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione)
 * [Introduzione TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU)
-***
 * [TPU Architecture](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture)
 * [TPU instruction set](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-instruction-set)
