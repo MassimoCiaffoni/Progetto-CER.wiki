@@ -49,32 +49,6 @@ Questo è il motivo per cui la TPU può raggiungere un elevato throughput comput
 <br> <br><br>
 ![Esempio TPU](https://qph.fs.quoracdn.net/main-qimg-9ecde3fc6d69116db89aacd83bdf15e5) <p>__Fig 2.6__: Esempio di calcolo di una TPU su una rete neurale
 
-## 2.2 CPU vs GPU vs TPU
-Facendo un confronto tra le tre architetture descritte in precedenza è possibile notare delle differenze
-
-<br><br><br><br>
-
-
-### Architettura della memoria
-
-
-
-![Differenze system memory archtecture](https://iq.opengenus.org/content/images/2018/11/cgt_1.jpg)
-
-
-### Primitive computazionali
-
-![Differenza di dati CPU , GPU, TPU](https://iq.opengenus.org/content/images/2018/11/cgt_2.jpg) <p> __Fig 1.2__:Primitive computazionali </p>
-
-* CPU: 1 X 1 data unit 
-* GPU: 1 X N data unit
-* TPU: N X N data unit
-
-### Performance
-
-Comparando il numero di operazioni per cycle abbiamo visto che
-
-<table><tbody><td></td></td><td>Operations per cycle</td></tr><tr><td>CPU</td><td>a few</td></tr><tr><td>GPU</td><td>tens of thousands</td></tr><tr><td>TPU</td><td>hundreds of thousands, up to 128K</td></tr></tbody></table>
 
 
 
