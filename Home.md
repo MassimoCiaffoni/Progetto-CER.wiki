@@ -3,7 +3,7 @@ Welcome to the Progetto-CER wiki!
 ----qui va la pagina introduttiva e le spiegazioni ecc---
 <br><br><br>
 
---glossario--
+## Glossario
 
 * **DSA (Domain-specific architectures):** processore special pourpose progettato per particolari domini di applicazione. Si basa sulla computazione di altri processori per gestire la computazione all’infuori del suo dominio<br>
 * **ASIC ([Application Specific Integrated Circuit](https://en.wikipedia.org/wiki/Application-specific_integrated_circuit)):** circuito integrato special purpose progettato per la risoluzione e accellerazine di particolari domini di applicazine<br>
@@ -15,6 +15,3 @@ Welcome to the Progetto-CER wiki!
 * **UB (united buffer):** una memoria da 24 MiB che contiene le attivazioni. È stata creata per evitare gli utilizzi inutili della DRAM durante il funzionamento del DNN<br>
 * **gRPC ([Google Remote Procedure Calls](https://en.wikipedia.org/wiki/GRPC)):** un protocollo per le chiamate di procedure remote open source sviluppato da Google. Utilizza il protocollo network HTTP/2
 
-
--- references --
-i link vari delle pagine che sono state consultate (?)
