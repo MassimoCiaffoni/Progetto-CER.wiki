@@ -2,7 +2,7 @@
 
 ## 3.1 Cloud TPU
 
-Le **Cloud TPU** consentono di eseguire elevati carichi di lavoro di apprendimento automatico sull'hardware dell'acceleratore TPU di Google utilizzando **TensorFlow**.
+Le **Cloud TPU** consentono di eseguire elevati carichi di lavoro di apprendimento automatico sull'hardware dell'acceleratore TPU di Google utilizzando [**Tensorflow**](https://www.tensorflow.org/).
 Un singolo dispositivo TPU Cloud è composto da **quattro chip, ognuno dei quali ha due core TPU** che contengono un'unità a matrice multipla (MXU) progettate per accelerare i programmi dominati da moltiplicazioni e convoluzioni di matrice. Ognuno degli 8 core della Cloud TPU è **collegato ad uno o più un host (CPU).** <br>
 Gli host recuperano i dati dal file system o dalla memoria locale, eseguono dei processi di preelaborazione sui dati e quindi trasferiscono i dati preelaborati sui core TPU. Consideriamo queste tre fasi della gestione dei dati eseguite dall'host individualmente e ci riferiamo alle fasi come:  1) Archiviazione, 2) Preelaborazione, 3) Trasferimento
 <br><br>
