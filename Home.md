@@ -1,9 +1,9 @@
 Lo scopo del progetto è quello di descrivere le principali caratteristiche e funzionalità di una TPU (Tensor Processing Unit) e i suoi campi di utilizzo. Il progetto è diviso in 6 capitoli:
 
-*1* Introduzione al ML: Breve introduzione al ML in modo da inquadrare il campo di utilizzo di una TPU
-*2* Introduzione alla TPU: Introduzione alla TPU e suo utilizzo
-*3* TPU Architecture: Il capitolo descrive le varie architetture hardware/software delle TPU
-*4 ecc.... 
+**1** Introduzione al ML: Breve introduzione al ML in modo da inquadrare il campo di utilizzo di una TPU <br>
+**2** Introduzione alla TPU: Introduzione alla TPU e suo utilizzo <br>
+**3** TPU Architecture: Il capitolo descrive le varie architetture hardware/software delle TPU <br>
+**4** ecc.... 
 
 ----qui va la pagina introduttiva e le spiegazioni ecc---
 <br><br><br>
