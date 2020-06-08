@@ -7,7 +7,7 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
 <br><br>
 ***
 
-## indice
+## Indice
 
 * [1 Introduzione al ML](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione): Breve introduzione al ML in modo da inquadrare il campo di utilizzo di una TPU
   * [1.1 L'importanza della computazione](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione#11-limportanza-della-computazione)
