@@ -1,4 +1,4 @@
-# 1 introduzione: machine learning
+# 1 Introduzione: machine learning
 Il **Machine Learning** è una branca dell'**intelligenza artificiale**, e rappresenta un nuovo modo di affrontare dei problemi della programmazione in maniera del tutto nuova rispetto alla programmazione tradizionale.
 l'approccio di un problema con la programmazione tradizionale consiste nel creare un algoritmo che prende degli input e tramite la computazione e l'elaborazione di questi dati da in output un risultato.
 
@@ -8,7 +8,7 @@ Con un'approccio orientato al Machine Learning questo concetto si ribalta, il pr
 
 ![Machine Learning](https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/machine-learning1.jpg)<p> __Fig 1.2__: approccio Machine Learning </p><br><br><br>
 
-## 1.1 importanza della computazione
+## 1.1 L'importanza della computazione
 Per addestrare in maniera efficace un modello abbiamo bisogno di un **dataset molto grande**, e su questo dataset vengono effettuate una quantità importante di operazioni matriciali. 
 Un esempio classico di questo tipo di computazione è la **moltiplicazione tra matrici**:
 ![2x2 matrix multiplication](https://miro.medium.com/max/1296/1*umH-qhj3j1Z1k35uBkXM8g.png)<p> __Fig 1.3__: moltiplicazione tra matrici </p><br>
