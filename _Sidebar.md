@@ -4,3 +4,4 @@
 * [Introduzione TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU)
 * [TPU Architecture](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture)
 * [TPU instruction set](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-instruction-set)
+* [TPU Performance and Test](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test)
