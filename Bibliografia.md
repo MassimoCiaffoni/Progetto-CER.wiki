@@ -1,7 +1,7 @@
 # 6 Bibliografia 
 
 
-* [1] [https://cloud.google.com/tpu/docs](https://cloud.google.com/tpu/docs )  2020
+* [1] [https://cloud.google.com/tpu/docs/concepts](https://cloud.google.com/tpu/docs/concepts )  2020
 * [2] [https://www.telesens.co/2018/07/30/systolic-architectures/](https://www.telesens.co/2018/07/30/systolic-architectures/) 2020
 * [3] [https://cloud.google.com/blog/topics/tpus](https://cloud.google.com/blog/topics/tpus) 2020
 * [4] [https://www.nextplatform.com/2017/04/05/first-depth-look-googles-tpu-architecture/](https://www.nextplatform.com/2017/04/05/first-depth-look-googles-tpu-architecture/) 2020
