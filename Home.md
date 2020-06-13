@@ -1,9 +1,9 @@
 # Welcome to the Progetto-CER wiki!<br>
 
 Questa è la wiki del progetto del corso di **CALCOLATORI ELETTRONICI E RETI DI CALCOLATORI A.A. 2019/2020**<br>
-Lo scopo del progetto è quello di descrivere le principali caratteristiche e funzionalità di una TPU (Tensor Processing Unit), sviluppata da Google per accellerare il workload delle applicazioni Machine Learning.<br>
+Lo scopo del progetto è quello di descrivere le principali caratteristiche e funzionalità di una TPU (Tensor Processing Unit), sviluppata da Google per accellerare il workload delle applicazioni di Machine Learning.<br>
 
-Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nella repo abbiamo sviluppato un semplice codice di benchmark per confrontare le prestazioni tra TPU GPU e CPU nel training di una rete neurale sul dataset IMDb.
+Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nella repository abbiamo sviluppato un semplice codice di benchmark per confrontare le prestazioni tra TPU GPU e CPU nel training di una rete neurale sul dataset IMDb.
 <br><br>
 ***
 
@@ -13,7 +13,7 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
   * [1.1 L'importanza della computazione](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione#11-limportanza-della-computazione)
   * [1.2 Deep learning](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione#12-deep-learning)
     * [1.2.1 computazione nella Deep Learning](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione#121-computazione-nella-deep-learning)
-* [2 Introduzione TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU): Introduzione alla TPU e suo utilizzo
+* [2 Introduzione TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU): Introduzione alla TPU e al suo utilizzo
   * [2.1 Why TPU?](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#21-why-tpu)
     * [2.1.1 CPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#211-cpu)
     * [2.1.2 GPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#212-gpu)
@@ -34,12 +34,12 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
 
 ## Glossario
 
-* **DSA (Domain-specific architectures):** processore special pourpose progettato per particolari domini di applicazione. Si basa sulla computazione di altri processori per gestire la computazione all’infuori del suo dominio<br>
-* **ASIC ([Application Specific Integrated Circuit](https://en.wikipedia.org/wiki/Application-specific_integrated_circuit)):** circuito integrato special purpose progettato per la risoluzione e accellerazine di particolari domini di applicazine<br>
-* **ML ([Machine Learning](https://en.wikipedia.org/wiki/Machine_learning)):** un programma o un sistema che costruisce un modello predittivo dato in imput dei dati <br>
+* **DSA (Domain-specific architectures):** processore special purpose progettato per particolari domini di applicazione. Si basa sulla computazione di altri processori per gestire la computazione all’infuori del suo dominio<br>
+* **ASIC ([Application Specific Integrated Circuit](https://en.wikipedia.org/wiki/Application-specific_integrated_circuit)):** circuito integrato special purpose progettato per la risoluzione e accellerazione di particolari domini di applicazione<br>
+* **ML ([Machine Learning](https://en.wikipedia.org/wiki/Machine_learning)):** un programma o un sistema che costruisce un modello predittivo dato in input dei dati <br>
 * **DL ([Deep Learning](https://en.wikipedia.org/wiki/Deep_learning)):** un tipo di rete neurale che contiene dei layer multipli
-* **ALU ([Aritmetic Logic Unit](https://en.wikipedia.org/wiki/ALU)):** componente fondamentale della di un mocroprocessore, gestisce l’esecuzione di operazioni aritmetico logiche
-* **MXU ([Matrix Unit](https://en.wikipedia.org/wiki/Matrix_unit)):** un’array systolico compost da 128 x 128 unità aritmetiche che performano operazioni di moltiplicazione ed addizione per applicazioni matriciali
+* **ALU ([Aritmetic Logic Unit](https://en.wikipedia.org/wiki/ALU)):** componente fondamentale di un processore la quale gestisce l’esecuzione di operazioni aritmetico logiche
+* **MXU ([Matrix Unit](https://en.wikipedia.org/wiki/Matrix_unit)):** un’array sistolico composto da 128 x 128 unità aritmetiche che effettuano operazioni di moltiplicazione ed addizione per applicazioni matriciali
 * **HBM ([High Bandwidth Memory](https://en.wikipedia.org/wiki/High_Bandwidth_Memory)):** un tipo di interfaccia di memoria RAM a grande ampiezza di banda
 * **UB (united buffer):** una memoria da 24 MiB che contiene le attivazioni. È stata creata per evitare gli utilizzi inutili della DRAM durante il funzionamento del DNN<br>
-* **gRPC ([Google Remote Procedure Calls](https://en.wikipedia.org/wiki/GRPC)):** un protocollo per le chiamate di procedure remote open source sviluppato da Google. Utilizza il protocollo network HTTP/2
+* **gRPC ([Google Remote Procedure Calls](https://en.wikipedia.org/wiki/GRPC)):** un protocollo per le chiamate di procedure remote open source sviluppato da Google. Utilizza il protocollo network HTTP/2.
