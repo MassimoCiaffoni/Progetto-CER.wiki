@@ -51,5 +51,5 @@ La Fig. 4.3 mostra il miglioramento in performance del trainig con il bfloat16, 
 
 ![bfloat16 test](https://cloud.google.com/tpu/docs/images/mixed-precision-training-chart.png)<p> __Fig 4.3__: miglioramento prestazioni con bfloat16</p><br>
 
-**In conclusine** possiamo usare questo nuovo formato bfloat16 **portando diversi vantaggi in termini di performance senza influire negativamente sull’accuratezza del modello**. Il supporto alla precisione mista dal software che mette a disposizione Google fa in modo che la conversione tra i vari formati sia quasi invisibile allo sviluppatore di modelli ML
+**In conclusione** possiamo usare questo nuovo formato bfloat16 **portando diversi vantaggi in termini di performance senza influire negativamente sull’accuratezza del modello**. Il supporto alla precisione mista dal software che mette a disposizione Google fa in modo che la conversione tra i vari formati sia quasi invisibile allo sviluppatore di modelli ML.
 
