@@ -11,3 +11,4 @@
 * [8] [https://heartbeat.fritz.ai/step-by-step-use-of-google-colab-free-tpu-75f8629492b3](https://heartbeat.fritz.ai/step-by-step-use-of-google-colab-free-tpu-75f8629492b3) 2020
 * [9] ] Norman Jouppi, Cliff Young, Nishant Patil, and David Patterson. _Motivation for and evaluation of the first tensor processing unit_. IEEE
 * [10] [_In-Datacenter Performance Analysis of a Tensor Processing Unit TM_](https://arxiv.org/ftp/arxiv/papers/1704/1704.04760.pdf)
+* [11] [https://cloud.google.com/blog/products/gcp/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu](https://cloud.google.com/blog/products/gcp/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu) 2020
