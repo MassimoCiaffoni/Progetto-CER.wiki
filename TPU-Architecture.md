@@ -10,7 +10,7 @@ Gli host recuperano i dati dal file system o dalla memoria locale, eseguono dei 
 ![](https://cloud.google.com/tpu/docs/images/inceptionv3onc--tpus.png?hl=it) <p>__Fig 3.1__: Fasi di elaborazione dei dati in una Cloud TPU
 <br><br><br>
 ### 3.1.1 TPU configurations
-Le Cloud TPU sono disponibili nei Google data centers in due diverse configurazioni:
+Le Cloud TPU sono disponibili nei Google Data Centers in due diverse configurazioni:
 * **Single Device TPUs:** In tale configurazione è presente un solo dispositivo TPU. Per i TPU a dispositivo singolo i chip sono interconnessi sul dispositivo in modo tale che la comunicazione tra i chip non richiede CPU host o risorse di rete host. 
 <br><br>
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch1-device.png?hl=it) <p>__Fig 3.2__:Schema di funzionamento di una Single Device TPU
@@ -19,7 +19,7 @@ Le Cloud TPU sono disponibili nei Google data centers in due diverse configurazi
 <br><br>
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch1-pod.png?hl=it) <p>__Fig 3.3__: Schema di funzionamento di pod TPU
 <br><br>
-In un pod TPU, i chip sono interconnessi sul dispositivo in modo che la comunicazione tra chip non richieda risorse di rete host o CPU host. Inoltre, ciascuno dei dispositivi TPU in un pod  è collegato l'uno all'altro tramite reti ad alta velocità dedicate che non richiedono nemmeno CPU host o risorse di rete host.
+In un pod TPU, i chip sono interconnessi sul dispositivo in modo che la comunicazione tra chip non richieda risorse di rete host o CPU host. Inoltre,come in maniera simile alle Single Device ciascuno dei dispositivi TPU in un pod  è collegato l'uno all'altro tramite reti ad alta velocità dedicate che non richiedono CPU host o risorse di rete host.
 
 <br><br>
 ![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch5-v2pod-slices.png?hl=it) <p>__Fig 3.4__:Pod TPU v2
@@ -27,7 +27,7 @@ In un pod TPU, i chip sono interconnessi sul dispositivo in modo che la comunica
 
 
 ### 3.1.2 TPU versions
-Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni versione definisce l'architettura per ciascun core TPU, la quantità di **memoria ad alta larghezza di banda (HBM)** per ciascun core, le interconnessioni tra i core su ciascun dispositivo TPU e le interfacce di rete disponibili per la comunicazione tra dispositi. In particolare sono due le versioni attualmente utilizzate:
+Esistono diverse versioni di TPU con caratteristiche hardware specifiche. Ogni versione definisce l'architettura per ciascun core TPU, la quantità di **memoria ad alta larghezza di banda (HBM)** per ciascun core, le interconnessioni tra i core su ciascun dispositivo TPU e le interfacce di rete disponibili per la comunicazione tra dispositivi. In particolare sono due le versioni attualmente utilizzate:
 
 **1) TPU v2:**
  * 8 GiB di HBM per ogni core in TPU
@@ -50,11 +50,11 @@ Quando si esegue un'applicazione, TensorFlow genera un **grafo di calcolo** e lo
 
 Lo schema a blocchi mostrato in figura 3.6  mostra l'architettura del software Cloud TPU,la quale è costituita da diversi elementi:
 
-![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch2.png?hl=it)<p>__Fig 3.6__:Architettura software di una Cloud TPU
+![](https://cloud.google.com/tpu/docs/images/tpu--sys-arch2.png?hl=it)<p>__Fig 3.6__:Architettura software di una Cloud TPU <br><br>
 
-* **TPU Estimator:** Gli stimatori TPU sono un insieme di API di alto livello basate sugli [Estimatori Tensorflow](https://www.tensorflow.org/guide/estimator) che semplificano la costruzione di modelli per la TPU cloud. Essi permettono di tradurre i programmi in operazioni Tensorflow.
+* **TPU Estimator:** Gli stimatori TPU sono un insieme di API di alto livello basate sugli [Estimatori Tensorflow](https://www.tensorflow.org/guide/estimator) che semplificano la costruzione di modelli per la Cloud TPU. Essi permettono di tradurre i programmi in operazioni Tensorflow.
 
-* **Tensorflow Client:** Il Client Tensorflow prende le operazioni Tensorflow e le converte in un grafo di calcolo da inviare al server.
+* **Tensorflow Client:** Il Client prende le operazioni Tensorflow e le converte in un grafo di calcolo da inviare al server.
 * **Tensorflow Server:** Un server TensorFlow viene eseguito su un server Cloud TPU. Quando il server riceve un grafo computazionale dal client, esegue le seguenti azioni:
 
    **1.** Carica gli input dal Cloud Storage <br>
@@ -85,10 +85,10 @@ La **TPU** è progettata come un coprocessore nel bus **PCIe I/O**, questo gli p
 Per semplificare il processo di hardware design e di debugging, **il server host invia le istruzioni tramite il bus PCIe** direttamente alla TPU per essere eseguite, al posto di avere una TPU che preleva direttamente le istruzioni. Per questo motivo la TPU somiglia di più ad una FPU che ad una GPU, che fetcha le istruzioni direttamente dalla propria memoria.<br>
 **Infine i risultati vengono restituiti all'host tramite l’interfaccia PCIe**. Con questo modello, l'acceleratore può velocizzare le operazioni a matrice lunghe e costose, mentre l'host gestisce tutto il resto.<br><br> 
 Esistono 3 forme di dati che attraversano l'interfaccia PCIe: i **pesi** (DDR3),le **attivazioni** (UB) e le **istruzioni di controllo** (colorate in rosso). <br>
-* I **pesi** sono i parametri di cui la rete neurale ha bisogno per effettuare le operazioni matriciali. Essi sono immagazzinati all'interno di un chip DDR3 DRAM ,chiamato weight memory, il quale è connesso alla Host Interface che inserisce nel chip tutti i parametri necessari al momento del caricamento del modello. Prima del calcolo, i pesi vengono letti da DDR3 in Weight FIFO, il quale permette di precaricare il set di pesi successivo mentre stiamo calcolando il batch corrente.<br>
-* Il **Buffer Unificato** contiene tutte le attivazioni funzionali al nostro modello. Esse sono ricevute dall'Host Interface tramite dei controllori DMA i quali trasferiscono i dati dalla CPU host al buffer unificato. Durante il funzionamento l'host deve accedere rapidamente a questo buffer, per leggere i risultati e scrivere nuovi input. Il buffer unificato è direttamente collegato alla MXU e contiene fino a 384 matrici di attivazione con dimensioni 256x256. Queste attivazioni vengono lette e scritte molto frequentemente. Durante l'esecuzione di un modello di rete neurale il buffer unificato passa le varie funzioni alla MXU che eseguirà le operazioni matriciali. La MXU prende in input i dati del buffer e i pesi del Weight FIFO. Una volta terminata l'esecuzione la MXU riscrive nel buffer unificato gli output tramite degli accumulatori e  attraverso una pipeline di attivazione. Innanzitutto gli accumulatori raccolgono i dati dall'MXU, Quindi, la pipeline di attivazione applica funzioni di rete neurale standard (come Sigmoide, ReLU e Maxpool). Al termine dell'esecuzione, possiamo rimettere l'output nel buffer unificato, pronto per la fase successiva di elaborazione.
+* I **pesi** sono i parametri di cui la rete neurale ha bisogno per effettuare le operazioni matriciali. Essi sono immagazzinati all'interno di un chip DDR3 DRAM ,chiamato weight memory, il quale è connesso alla Host Interface che inserisce nel chip tutti i parametri necessari al momento del caricamento del modello. Prima del calcolo, i pesi vengono letti dalla memoria DDR3 in Weight FIFO, il quale permette di precaricare il set di pesi successivo mentre stiamo calcolando il batch corrente.<br>
+* Il **Buffer Unificato** contiene tutte le attivazioni funzionali al nostro modello. Esse sono ricevute dall'Host Interface tramite dei controllori DMA i quali trasferiscono i dati dalla CPU host al buffer unificato. Durante il funzionamento l'host deve accedere rapidamente a questo buffer, per leggere i risultati e scrivere nuovi input. Il buffer unificato è direttamente collegato alla MXU e contiene fino a 384 matrici di attivazione con dimensioni 256x256. Queste attivazioni vengono lette e scritte molto frequentemente. Durante l'esecuzione di un modello di rete neurale il buffer unificato passa le varie funzioni alla MXU che eseguirà le operazioni matriciali. La MXU prende in input i dati del buffer e i pesi del Weight FIFO. Una volta terminata l'esecuzione la MXU riscrive nel buffer unificato gli output tramite degli accumulatori e  attraverso una pipeline di attivazione. Innanzitutto gli accumulatori raccolgono i dati dall'MXU,quindi la pipeline di attivazione applica funzioni di rete neurale standard (come Sigmoide, ReLU e Maxpool). Al termine dell'esecuzione, possiamo rimettere l'output nel buffer unificato, pronto per la fase successiva di elaborazione.
 
-* Infine c'è il **Flusso di Controllo** il quale si occupa del controllo delle operazioni della MXU,il controllo dei pesi caricati dalla Weight FIFO o le operazioni eseguite dalla pipeline di attivazione. 
+* Infine c'è il **Flusso di Controllo** il quale si occupa del controllo delle operazioni della MXU,il controllo dei pesi caricati dalla Weight FIFO e delle operazioni eseguite dalla pipeline di attivazione. 
 
 ![](https://miro.medium.com/max/948/1*g28tUKezuhGPU9_t-rmgmg.png)<br> __Fig 3.8__: Planimetria di una TPU
 <br><br>
@@ -99,17 +99,17 @@ Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<b
 **3.** L'host riempie il buffer di attivazione con i valori di input<br>
 **4.** Un segnale di controllo viene inviato per caricare uno strato di pesi nella MXU (attraverso il Weight FIFO)<br>
 **5.** L'host innesca l'esecuzione e le attivazioni si propagano attraverso la MXU e negli accumulatori<br>
-**6.** All'uscita degli output, vengono eseguiti attraverso la pipeline di attivazione e i nuovi layer sostituiscono quelli vecchi nel buffer<br>
+**6.** All'uscita degli output,essi vengono eseguiti attraverso la pipeline di attivazione mentre i nuovi layer sostituiscono quelli vecchi nel buffer<br>
 **7.** Ripetiamo i passi da 4 a 6 fino a raggiungere l'ultimo livello<br>
 **8.** Le attivazioni dell'ultimo livello vengono rinviate al computer host<br>
-<br>
+<br><br>
 
 ### 3.3.1 systolic array 
 
 Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate **systolic array**.<br> 
-L’idea di systolic array non è nuovo nella storia delle architetture, infatti fu ideato da H.T Kung [già nel 1982](http://www.eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf).<br>
-l’idea generale che c’è dietro ad esso è quella di creare un hardware altamente specializzato per completare un grande numero di **moltiplicazioni ed addizioni in parallelo**, questo approccio come già spiegato è particolarmente utile per accelerare le operazioni che avvengono nei sistemi deep learning.<br>
-Le classiche CPU memorizzano i valori nei registri e un programma indica alle ALU:
+L’idea di un systolic array non è nuovo nella storia delle architetture, infatti fu ideato da H.T Kung [già nel 1982](http://www.eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf).<br>
+L’idea generale che c’è dietro ad esso è quella di creare un hardware altamente specializzato per completare un grande numero di **moltiplicazioni ed addizioni in parallelo**; questo approccio come già spiegato è particolarmente utile per accelerare le operazioni che avvengono nei sistemi deep learning.<br>
+In generale le classiche CPU memorizzano i valori nei registri e un programma indica alle ALU:
 * quali registri leggere
 * l'operazione da eseguire
 * il registro in cui inserire il risultato.<br>
@@ -131,18 +131,12 @@ Il flusso di dati negli array sistolici semplifica la logica di controllo ma non
 ![Systolic Array](https://www.telesens.co/wp-content/uploads/2018/09/img_5ba82bde783ad.png)<p>__Fig 3.10 :__ Flusso di dati all'interno di un Systolic Array</p>
 
 All'interno della TPU ingegnerizzata da Google, un systolic array contiene fino a **256 × 256 = 65.536 ALU** totali. Ciò significa che un TPU può elaborare **65.536 moltiplicazioni e addizioni** di interi a 8 bit ogni ciclo.<br>
-Durante l'esecuzione di questa enorme matrice moltiplicata, tutti i risultati intermedi vengono passati direttamente tra le **64K ALU** senza alcun accesso alla memoria, riducendo significativamente il consumo energetico e aumentando la produttività. Poiché la **TPU** funziona a 700 MHz, essa può calcolare fino ad un totale di **92TFlops** di operazioni.<br><br>
+Durante l'esecuzione di questa enorme matrice moltiplicata, tutti i risultati intermedi vengono passati direttamente tra le **64K ALU** senza alcun accesso alla memoria, riducendo significativamente il consumo energetico e aumentando la produttività. Poiché la **TPU** funziona a 700 MHz, essa può arrivare fino ad una potenza di calcolo totale di **92TFlops**.<br><br>
 In confronto, una tipica **CPU RISC può eseguire solo una o due operazioni** aritmetiche per istruzione e le **GPU possono eseguire migliaia di operazioni** per istruzione. Con la **TPU, un singolo ciclo di un'istruzione può richiamare centinaia di migliaia di operazioni**.
 Questo vantaggio si riflette oltre che in termini prestazionali, anche in un vantaggio di consumi, infatti una TPU migliora il rapporto performance-per-watt di **83 volte** rispetto ad una CPU e **29 volte** rispetto ad una GPU.<br>
 ![confronto Performance-per-Watt](https://storage.googleapis.com/gweb-cloudblog-publish/images/tpu-3gpcs.max-1200x1200.PNG)<p>__Fig 3.11 :__ confronto del rapporto di performance-per-watt tra CPU-GPU-FPU in scala logaritmica</p>
 
 
-<br> Vediamo nel dettaglio cosa succede all'interno della MXU:
-
-![Unità a matrice multipla(MXU) di una TPU](http://3s81si1s5ygj3mzby34dq6qf-wpengine.netdna-ssl.com/wp-content/uploads/2017/04/Jouppi2.png) <p>__Fig 3.12 :__ Unità a matrice multipla(MXU) di una TPU</p>
-
-
-La TPU utilizza un'architettura a peso fisso in cui i pesi sono precaricati nell'array MAC e le attivazioni vengono spostate dal buffer di memoria di attivazione. Le attivazioni si spostano orizzontalmente da sinistra a destra e le somme parziali si spostano verticalmente dall'alto verso il basso. I risultati del prodotto matriciale vengono inviati all'unità di attivazione che fornisce supporto hardware per le funzioni di attivazione comuni.
 
 
 
