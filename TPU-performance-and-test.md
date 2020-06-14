@@ -1,12 +1,13 @@
 # 5 TPU Performance and Test
-![google colab](https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/colab_ico.png)
-
-## TPU Test with Google Colab 
+![google colab](https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/colab_ico.png)<br>
+Per confermare quanto detto nella relazione, abbiamo messo a punto un benchmark che può essere eseguito direttamente online su google collab.<br>
+[IMDb dataset benchmark.ipynb](https://colab.research.google.com/github/MassimoCiaffoni/Progetto-CER/blob/master/IMDb_dataset_benchmark.ipynb)
+## 5.1 TPU Test with Google Colab 
 [Colab](https://colab.research.google.com/) è una piattaforma per sviluppatori creata da Google per scrivere ed eseguire codice Python direttamente sul Cloud, sfruttando la potenza di calcolo fornita da Google in maniera gratuita ([ovviamente con qualche restrinzione](https://colab.research.google.com/signup)).<br>
 Innanzitutto i codici sono scritti all'interno di documenti particolari detti **Jupyter Notebook**: questi permettono di suddividere il nostro codice in celle, ognuna delle quali può contenere anche del testo informativo, eventualmente formattato in Markdown.<br>
 L'utilizzo di questa piattaforma è molto popolare tra gli sviluppatori di algoritmi di machine learning perchè con questo sistema è possibile sfruttare la grande quantità di computazione messa a disposizione dai server cloud Google con un'interfaccia semplice ed user friendly, il che lo rende molto popolare tra chi è alle prime armi con il ML.
 
-## TPU benchmark
+## 5.2 TPU benchmark
 Durante il l'esecuzione di codice all'interno dei notebook possiamo sfruttare di diversi tipi di accellerazione Hardware messa a disposizione da Google: in ogni notebook se ci spostiamo nel menù Runtime->Change runtime type possiamo selezionare l'acceleratore che vogliamo sfruttare durante la prossima esecuzione del codice.<br>
 gli acceleratori che possiamo selezionare sono:
 * **None**: viene utilizzata solo la CPU, senza acceleratori HW
@@ -16,17 +17,17 @@ gli acceleratori che possiamo selezionare sono:
 Nel test di benchmark messo a punto in questa repository sfrutteremo questa caratteristica utilizzando TensorFlow assieme a Keras per allenare una rete neurale basata sul dataset IMBb
 
 
-### IMDb Dataset 
+### 5.2.1 IMDb Dataset 
 Il benchmark consiste nel training di una rete neurale sul famoso [IMDb Dataset](https://www.tensorflow.org/datasets/catalog/imdb_reviews): un insieme di 50.000 recensioni di film famosi catalogate come "positive" o "negative".<br>
 Sono suddivise in 25.000 recensioni per l'addestramento e 25.000 per il testing, e ogni set è costituito da un 50% di recensioni negative e un 50% di recensioni positive.<br>
-Il dataset è già preelaborato: le recensioni(sequenza di parole) sono state trasformate in sequenze di interi, dove ciascun intero simboleggia una specifica parola di un dizionario. Il codice seguente caricherà il dataset:
+Il dataset è già pre elaborato: le recensioni(sequenza di parole) sono state trasformate in sequenze di interi, dove ciascun intero simboleggia una specifica parola di un dizionario. Il codice seguente caricherà il dataset:
 
 `from tensorflow.keras import imbd ` <br>
 `(X_train, y_train), (X_test, y_test) = datasets.imdb.load_data(num_words=n_words)`
 
 L'argomento _num_words_ indica il numero di parole che andremo ad analizzare nell' addestramento (nel nostro 10.000). Quindi le parole più rare saranno eliminate consentendoci di lavorare con dati vettoriali di dimensioni gestibili.
 
-### Rete Neurale 
+### 5.2.2 Rete Neurale 
  La rete neurale utilizzata sarà costituita da diversi layers:
 
 * [Embedding ](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding)
@@ -36,4 +37,16 @@ L'argomento _num_words_ indica il numero di parole che andremo ad analizzare nel
 * Un ulteriore layer di Dropout
 * Un ultimo layer di Dense 
 
-
+### 5.2.3 Hardware detection
+Per utilizzare in maniera efficace l'hardware usato abbiamo bisogno che il sistema riconosca l'architettura che sta eseguendo il codice in quel momento, ed utilizzare delle "strategie" diverse.<br>
+`tf.distribute.Strategy` è una [API di TensorFlow](https://www.tensorflow.org/guide/distributed_training) che permette di distribuire il tranining su diverse GPU o su una macchina TPU con il minimo intervento da parte del programmatore.<br>
+Le strategie che sono state utilizzate per ogni architettura sono:
+* **CPU** `tf.distribute.get_strategy()` ritorna la strategia che è caricata al momento, nel caso stessimo lavorando con la CPU ritornerà la strategia default **single-replica**
+* **GPU** `tf.distribute.MirroredStrategy` supporta il training sincrono su GPU multiple. Ogni variabile del modello è replicata a specchio in tutte le GPU, ed insieme formano una varibile chiamata `MirroredVariable. Le variabili specchiate sono mantenute aggiornate tra di lori tramite degli efficienti algoritmi **all-reduce** che riducono l'overhead dovuto alla sincronizzazione.
+* **TPU** `tf.distribute.experimental.TPUStrategy` come per la MirroredStrategy, questa strategia implementa un training distribuito e sincrono, ovviamente ottimizzata per lavorare sotto un'architettura TPU.<br>
+Prima di istanziare una strategia TPU dobbiamo prima localizzare l'architettura con `TPUClusterResolver`, e connetterci ad essa. Un esempio di inizializzazione di una TPU strategy potrebbe essere:<br>
+`cluster_resolver = tf.distribute.cluster_resolver.TPUClusterResolver(tpu=tpu_address)
+ tf.config.experimental_connect_to_cluster(cluster_resolver)
+ tf.tpu.experimental.initialize_tpu_system(cluster_resolver)
+ tpu_strategy = tf.distribute.experimental.TPUStrategy(cluster_resolver)`
+## 5.3 risultati
