@@ -50,3 +50,27 @@ Prima di istanziare una strategia TPU dobbiamo prima localizzare l'architettura 
  tf.tpu.experimental.initialize_tpu_system(cluster_resolver)
  tpu_strategy = tf.distribute.experimental.TPUStrategy(cluster_resolver)`
 ## 5.3 risultati
+
+Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal framework Keras.<br>
+
+* `model.compile` viene utilizza per configurare il nostro modello per il training andando a specificare la nostra funzione di perdita,l'ottimizzazione e le metriche.
+* `model.fit` è utilizzato per effettuare il training del nostro modello di rete specificando i dati di test e valutazione, il numero di epoche con cui addestrare il modello (Un'epoca è un'iterazione su tutti i dati x e y forniti), e il batch_size.
+* 'model.evaluate' restituisce il valore di perdita e i valori delle metriche per il modello addestrato 
+Per il nostro modello abbiamo impostato le epoche a 20 e un batch_size pari a 2. Osservando i risultati abbiamo:
+
+### 5.3.1 TPU 
+Nel caso della TPU abbaimo avuto 
+![](https://i.ibb.co/d2NbsVH/TPU-test.png) <p>**Fig 5.1:** Risultati del test sulla TPU
+
+
+
+
+### 5.3.2 GPU
+
+![](https://i.ibb.co/2y7RDZ0/GPU-Test.jpg) <p> **Fig 5.2:** Risultati del test sulla GPU
+
+
+### 5.3.3 CPU 
+Per la CPU non abbiamo effetuato alcun test in quanto...
+
+## 5.4 Conclusioni
