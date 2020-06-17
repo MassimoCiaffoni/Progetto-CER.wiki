@@ -14,10 +14,11 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
   * [1.2 Deep learning](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione#12-deep-learning)
     * [1.2.1 computazione nella Deep Learning](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione#121-computazione-nella-deep-learning)
 * [2 Introduzione TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU): Introduzione alla TPU e al suo utilizzo
-  * [2.1 Why TPU?](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#21-why-tpu)
-    * [2.1.1 CPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#211-cpu)
-    * [2.1.2 GPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#212-gpu)
-    * [2.1.3 TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#213-tpu)
+  * [2.1 What is a TPU?](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#2-introduzione-alla-tpu)
+  * [2.2 Why TPU?](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#21-why-tpu)
+    * [2.2.1 CPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#211-cpu)
+    * [2.2.2 GPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#212-gpu)
+    * [2.2.3 TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#213-tpu)
 * [3 TPU Architecture](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture): Il capitolo descrive le varie architetture hardware/software delle TPU
   * [3.1 Cloud TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture#31-cloud-tpu)
     * [3.1.1 TPU configurations](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture#311-tpu-configurations)
