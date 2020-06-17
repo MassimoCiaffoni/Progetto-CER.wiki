@@ -49,15 +49,26 @@ Prima di istanziare una strategia TPU dobbiamo prima localizzare l'architettura 
  tf.config.experimental_connect_to_cluster(cluster_resolver)
  tf.tpu.experimental.initialize_tpu_system(cluster_resolver)
  tpu_strategy = tf.distribute.experimental.TPUStrategy(cluster_resolver)`
-## 5.3 risultati
 
-Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal framework Keras.<br>
+### 5.2.4 Keras
+Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal [framework Keras](https://keras.io/about/).<br>
 
 * `model.compile` viene utilizza per configurare il nostro modello per il training andando a specificare la nostra funzione di perdita,l'ottimizzazione e le metriche.
 * `model.fit` è utilizzato per effettuare il training del nostro modello di rete specificando i dati di test e valutazione, il numero di epoche con cui addestrare il modello (Un'epoca è un'iterazione su tutti i dati x e y forniti), e il batch_size.
-* 'model.evaluate' restituisce il valore di perdita e i valori delle metriche per il modello addestrato 
-Per il nostro modello abbiamo impostato le epoche a 20 e un batch_size pari a 2. Osservando i risultati abbiamo:
+* `model.evaluate` Restituisce il valore di perdita e i valori delle metriche per il modello addestrato<br><br>
+### 5.2.5 Modello
+Il modello costruito per il nostro benchmark è stato costruito con le seguenti caratteristiche:<br>
+* `max_len = 200` Llunghezza massima delle sequenze durante il training [documentazione keras.preprocessing.sequence.pad_sequences](https://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/sequence/pad_sequences).
+* `n_words = 10000` Parole sono catalogate e ordinate con il numero di volte in cui vengono utilizzate. Se questo valore viene specificato verranno mantenute solo le prime n_words parlole, le altre saranno ignorate([documentazione imdb.load_data](https://www.tensorflow.org/api_docs/python/tf/keras/datasets/imdb/load_data)).
+* `dim_embedding = 256` dimensione massima del [dense embedding](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Embedding).
+### 5.2.6 training
+Per il training del nostro modello i valori di epoce e batch size rispettivamente:
+* `EPOCHS = 20`  Numero di epoche per allenare il modello
+* `BATCH_SIZE = 2` Numero di campioni per update del gradiente <br> maggiori informazioni nella [documentazione keras.model](https://www.tensorflow.org/api_docs/python/tf/keras/Model#fit)
+<br>
 
+## 5.3 Risultati
+I risultati si riferiscono a
 ### 5.3.1 TPU 
 Nel caso della TPU abbaimo avuto 
 ![](https://i.ibb.co/d2NbsVH/TPU-test.png) <p>**Fig 5.1:** Risultati del test sulla TPU
@@ -72,5 +83,6 @@ Nel caso della TPU abbaimo avuto
 
 ### 5.3.3 CPU 
 Per la CPU non abbiamo effetuato alcun test in quanto...
+![](https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/cpu-bench-result.PNG) <p> **Fig 5.3:** Risultati del test sulla CPU
 
 ## 5.4 Conclusioni
