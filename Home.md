@@ -33,7 +33,14 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
      * [5.2.1 IMBD Dataset](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#521-imdb-dataset)
      * [5.2.2 Rete Neurale](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#522-rete-neurale)
      * [5.2.3 Hardware detection](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#523-hardware-detection)
-     
+     * [5.2.4 Keras](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#524-keras)
+     * [5.2.5 Modello](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#525-modello)
+     * [5.2.6 Training](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#526-training)
+  * [5.3 Risultati](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#53-risultati)
+     * [5.3.1 TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#531-tpu)
+     * [5.3.2 GPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#532-gpu)
+     * [5.3.3 CPU](ttps://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#533-cpu)
+  * [5.4 Conclusioni](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#54-conclusioni)
   
   
 * [Bibliografia](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Bibliografia)
