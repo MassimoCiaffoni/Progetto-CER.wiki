@@ -39,7 +39,7 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
   * [5.3 Risultati](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#53-risultati)
      * [5.3.1 TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#531-tpu)
      * [5.3.2 GPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#532-gpu)
-     * [5.3.3 CPU](ttps://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#533-cpu)
+     * [5.3.3 CPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#533-cpu)
   * [5.4 Conclusioni](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#54-conclusioni)
   
   
