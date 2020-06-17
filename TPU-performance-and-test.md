@@ -68,24 +68,30 @@ Per il training del nostro modello i valori di epochs e batch size rispettivamen
 <br>
 
 ## 5.3 Risultati
-Con tutte le caratteristiche descritte abbiamo deciso di effettuare il test utilizzando le tre diverse strategie messe a disposizione da Google ed abbiamo analizzato i risultati.<br><br>
-### TPU <br>
-Nel caso della TPU ogni epoca è stata completata con un tempo medio di 207 secondi con buoni risultati per quanto riguarda la precisione 
-
+I risultati sono stati ottenuti facendo il training del modello descritto precedentemente.<br>
+Le istruzioni per la selezione dell'acceleratore hardware sono scritte all'interno del codice.<br> 
+I parametri utilizzati per effettuare il benchmark:<br>
+`max_len = 200`<br>
+`n_words = 10000`<br>
+`dim_embedding = 256`<br>
+`EPOCHS = 20`<br>
+`BATCH_SIZE = 20`<br>
+Il benchmark si basa sulla durata complessiva del training, poichè l'acceleratore che impiega meno tempo è quello computazionalmente più efficace.
+### 5.3.1 TPU 
+Complessivamente il training della TPU ha impiegato all'incirca 1h e 10 minuti.
 ![](https://i.ibb.co/d2NbsVH/TPU-test.png) <p>**Fig 5.1:** Risultati del test sulla TPU
-<br><br>
 
 
-### GPU <br>
 
-Nel caso della GPU abbiamo ottenuto risultati simili a quelli della TPU, ma con un tempo medio di esecuzione per ogni epoca di 280 secondi
 
+### 5.3.2 GPU
+Il training della GPU invece ha impiegato 1h e 35 minuti.
 ![](https://i.ibb.co/2y7RDZ0/GPU-Test.jpg) <p> **Fig 5.2:** Risultati del test sulla GPU
-<br><br>
 
- ### CPU
-Per la CPU 
+
+### 5.3.3 CPU 
+Il training della CPU non è stato completato perchè avrebbe impiegato troppo tempo, ma dai primi risultati delle prime epoche, possiamo dedurre che avrebbe impiegato all'incirca 2 ore
 ![](https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/cpu-bench-result.PNG) <p> **Fig 5.3:** Risultati del test sulla CPU
 
 ## 5.4 Conclusioni
-In conclusione possiamo notare uno speed up della TPU di circa 
+Analizzando i risultati possiamo notare un notevole speed up da parte della TPU, rispetto sia a quanto ottenuto dalla  GPU (**+33%** speed up) che dalla CPU(**+70%** speed up)
