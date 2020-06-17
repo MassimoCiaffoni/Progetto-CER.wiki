@@ -28,6 +28,14 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
 * [4 TPU instruction set](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-instruction-set): Focus sull'instruction set e il formato dei dati che utilizza una architettura TPU
   * [4.1 Bfloat16](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-instruction-set#41-bfloat16)
 * [5 TPU Performance and Test](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test): Informazioni sul benchmark che abbiamo svolto per validare la predizione delle prestazioni che sono state discusse
+  * [5.1 TPU Test with Google Colab](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#51-tpu-test-with-google-colab)
+  * [5.2 TPU Benchmark](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#52-tpu-benchmark)
+     * [5.2.1 IMBD Dataset](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#521-imdb-dataset)
+     * [5.2.2 Rete Neurale](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#522-rete-neurale)
+     * [5.2.3 Hardware detection](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Performance-and-Test#523-hardware-detection)
+     
+  
+  
 * [Bibliografia](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Bibliografia)
 <br><br>
 ***
