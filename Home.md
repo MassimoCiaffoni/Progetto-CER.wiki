@@ -1,9 +1,9 @@
 # Welcome to the Progetto-CER wiki!<br>
 
 Questa è la wiki del progetto del corso di **CALCOLATORI ELETTRONICI E RETI DI CALCOLATORI A.A. 2019/2020**<br>
-Lo scopo del progetto è quello di descrivere le principali caratteristiche e funzionalità di una TPU (Tensor Processing Unit), sviluppata da Google per accellerare il workload delle applicazioni di Machine Learning.<br>
+Lo scopo del progetto è quello di descrivere le principali caratteristiche e funzionalità di una **TPU** (Tensor Processing Unit), sviluppata da Google per accellerare il workload delle applicazioni di **Machine Learning**.<br>
 
-Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nella repository abbiamo sviluppato un semplice codice di benchmark per confrontare le prestazioni tra TPU GPU e CPU nel training di una rete neurale sul dataset IMDb.
+Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nella repository abbiamo steso un semplice codice di benchmark per confrontare le prestazioni tra TPU GPU e CPU nel training di una rete neurale sul dataset IMDb.
 <br><br>
 ***
 
@@ -19,7 +19,7 @@ Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nell
     * [2.2.1 CPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#211-cpu)
     * [2.2.2 GPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#212-gpu)
     * [2.2.3 TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/Introduzione-alla-TPU#213-tpu)
-* [3 TPU Architecture](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture): Il capitolo descrive le varie architetture hardware/software delle TPU
+* [3 TPU Architecture](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture): Descrizione delle varie architetture hardware/software delle TPU
   * [3.1 Cloud TPU](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture#31-cloud-tpu)
     * [3.1.1 TPU configurations](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture#311-tpu-configurations)
     * [3.1.2 TPU versions](https://github.com/MassimoCiaffoni/Progetto-CER/wiki/TPU-Architecture#312-tpu-versions)
