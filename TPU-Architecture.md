@@ -88,9 +88,11 @@ La **TPU** è progettata come un coprocessore nel bus **PCIe I/O**, questo gli p
 Per semplificare il processo di hardware design e debugging, **il server host invia le istruzioni tramite il bus PCIe** direttamente alla TPU per essere eseguite, al posto di avere una TPU che preleva spontaneamente le istruzioni. Per questo motivo la TPU somiglia di più ad una FPU che ad una GPU, che fetcha le istruzioni direttamente dalla propria memoria.<br>
 **Infine i risultati vengono restituiti all'host tramite l’interfaccia PCIe**. Con questo modello, l'acceleratore può velocizzare le operazioni a matrice lunghe e costose, mentre l'host gestisce tutto il resto.<br><br> 
 Esistono 3 forme di dati che attraversano l'interfaccia PCIe: i **pesi** (DDR3), le **attivazioni** (UB) e le **istruzioni di controllo** (colorate in rosso). <br>
-* I **pesi** sono i parametri di cui la rete neurale ha bisogno per effettuare le operazioni matriciali. Essi sono immagazzinati all'interno di un chip DDR3 DRAM ,chiamato weight memory, il quale è connesso alla Host Interface che inserisce nel chip tutti i parametri necessari al momento del caricamento del modello. Prima del calcolo, i pesi vengono letti dalla memoria DDR3 in Weight FIFO, il quale permette di precaricare il set di pesi successivo mentre stiamo calcolando il batch corrente.<br>
-* Il **Buffer Unificato** contiene tutte le attivazioni funzionali al nostro modello. Esse sono ricevute dall'Host Interface tramite dei controllori DMA i quali trasferiscono i dati dalla CPU host al buffer unificato. Durante il funzionamento l'host deve accedere rapidamente a questo buffer per leggere i risultati e scrivere nuovi input. Il buffer unificato è direttamente collegato alla MXU e contiene fino a 384 matrici di attivazione con dimensioni 256x256. Queste attivazioni vengono lette e scritte molto frequentemente. Durante l'esecuzione di un modello di rete neurale il buffer unificato passa le varie funzioni alla MXU, che eseguirà le operazioni matriciali. La MXU prende in input i dati del buffer e i pesi del Weight FIFO. Gli output vengono scritti dalla MXU al buffer tramite degli accumulatori attraverso una pipeline di attivazione: innanzitutto gli accumulatori raccolgono i dati dall'MXU, quindi la pipeline di attivazione applica funzioni di rete neurale standard (come Sigmoide, ReLU e Maxpool). Al termine dell'esecuzione, possiamo rimettere l'output nel buffer unificato, pronto per la fase successiva di elaborazione.
-* Infine c'è il **Flusso di Controllo** il quale si occupa del controllo delle operazioni della MXU, di quelle eseguite dalla pipeline di attivazione, ed il controllo dei pesi caricati dalla Weight FIFO. 
+* I **pesi** sono i **parametri di cui la rete neurale ha bisogno per effettuare le operazioni matriciali**. Essi sono immagazzinati all'interno di un chip DDR3 DRAM ,chiamato **weight memory**, il quale è connesso alla Host Interface che inserisce nel chip tutti i parametri necessari al momento del caricamento del modello. Prima del calcolo, i pesi vengono letti dalla memoria DDR3 in Weight FIFO, il quale permette di precaricare il set di pesi successivo mentre stiamo calcolando il batch corrente.<br>
+* Il **Buffer Unificato** contiene tutte le **attivazioni funzionali al nostro modello**. Esse sono ricevute dall'Host Interface tramite dei controllori DMA i quali trasferiscono i dati dalla CPU host al buffer unificato. Durante il funzionamento l'host deve accedere rapidamente a questo buffer per leggere i risultati e scrivere nuovi input.<br>
+**Il buffer unificato è direttamente collegato alla MXU e contiene fino a 384 matrici di attivazione con dimensioni 256x256**. Queste attivazioni vengono lette e scritte molto frequentemente. Durante l'esecuzione di un modello di rete neurale **il buffer unificato passa le varie funzioni alla MXU**, che eseguirà le operazioni matriciali.<br>
+**La MXU prende in input i dati del buffer e i pesi del Weight FIFO. Gli output vengono scritti dalla MXU al buffer** tramite degli accumulatori attraverso una **pipeline di attivazione**: innanzitutto gli accumulatori raccolgono i dati dall'MXU, quindi la pipeline di attivazione applica funzioni di rete neurale standard (come Sigmoide, ReLU e Maxpool).<br> **Al termine dell'esecuzione, possiamo rimettere l'output nel buffer unificato**, pronto per la fase successiva di elaborazione.
+* Infine c'è il **Flusso di Controllo** il quale si occupa del **controllo delle operazioni della MXU**, di quelle eseguite dalla pipeline di attivazione, ed il controllo dei pesi caricati dalla Weight FIFO. 
 
 ![](https://miro.medium.com/max/948/1*g28tUKezuhGPU9_t-rmgmg.png)<br> __Fig 3.8__: Planimetria di una TPU
 <br><br>
@@ -109,15 +111,15 @@ Riassumendo possiamo elencare i vari passaggi durante l'esecuzione di una TPU:<b
 ### 3.3.1 systolic array 
 
 Per implementare un processore a matrice su larga scala, la MXU presenta delle architetture drasticamente diverse rispetto alle tipiche CPU e GPU, chiamate **systolic array**.<br> 
-L’idea di un systolic array non è nuovo nella storia delle architetture, infatti fu ideato da H.T Kung [già nel 1982](http://www.eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf).<br>
-L’idea generale che c’è dietro ad esso è quella di creare un hardware altamente specializzato per completare un grande numero di **moltiplicazioni ed addizioni in parallelo**; questo approccio come già spiegato è particolarmente utile per accelerare le operazioni che avvengono nei sistemi deep learning.<br>
-In generale le classiche CPU memorizzano i valori nei registri e un programma indica alle ALU:
+L’idea di un systolic array non è nuova nella storia delle architetture, infatti fu ideato da H.T Kung [già nel 1982](http://www.eecs.harvard.edu/~htk/publication/1982-kung-why-systolic-architecture.pdf).<br>
+L’idea generale che c’è dietro ad esso è quella di creare un hardware altamente specializzato per completare un grande numero di **moltiplicazioni ed addizioni in parallelo**; questo approccio, come già spiegato, è particolarmente utile per accelerare le operazioni che avvengono nei sistemi deep learning.<br>
+In generale le classiche CPU memorizzano i valori nei registri ed un programma indica alle ALU:
 * quali registri leggere
 * l'operazione da eseguire
 * il registro in cui inserire il risultato.<br>
 
 Un programma sarà quindi costituito da una sequenza di queste operazioni di lettura/scrittura, dove ogni accesso alla memoria risulta costoso in termini di tempo, ma anche di potenza ed area occupata dal chip.<br>
-Il vantaggio di una MXU è quella di **riutilizzare entrambi gli ingressi più volte durante la produzione degli output**; questo comportamento, mostrato in Fig. 3.9, di fatto evita che l’architettura perda tempo per accedere al contenuto dei registri ad ogni ciclo. Le ALU spazialmente adiacenti sono collegate fra loro ed effettuano solo operazioni di moltiplicazione ed addizione in schemi fissi, il che semplifica il loro design.<br>
+Il vantaggio di una MXU è quella di **riutilizzare gli ingressi più volte durante la produzione degli output**; questo comportamento, mostrato in Fig. 3.9, di fatto evita che l’architettura perda tempo per l'accesso al contenuto dei registri ad ogni ciclo. Le ALU spazialmente adiacenti sono collegate fra loro ed effettuano solo operazioni di moltiplicazione ed addizione in schemi fissi, il che semplifica il loro design.<br>
 
 
 ![](https://storage.googleapis.com/gweb-cloudblog-publish/images/tpu-17u39j.max-500x500.PNG)  <p>__Fig 3.9__: Differenze di calcolo tra CPU e TPU </p>
@@ -125,14 +127,15 @@ Il vantaggio di una MXU è quella di **riutilizzare entrambi gli ingressi più v
 
 
 
-In generale un sistema sistolico consiste in un set di celle **hard wired** chiamate "processing elements" (PE),ognuna delle quali può effettuare delle semplici operazioni. Le informazioni fluiscono direttamente nelle celle in maniera simile ai sistemi pipeline; infatti i sistemi sistolici sono simili a tali sistemi, ma diversi in alcune caratteristiche.<br>
-Gli **array sistolici** possono essere bidimensionali ed il flusso di dati può essere elaborato con diverse velocità e in diverse direzioni, quindi all'interno di essi fluiranno sia gli input che i risultati(Fig 3.10).<br>
-Al contrario, in un **sistema pipeline** possono fluire solo i risultati.<br>
+In generale un sistema sistolico consiste in un set di celle **hard wired** chiamate "processing elements" (PE), ognuna delle quali può effettuare delle semplici operazioni. Le informazioni fluiscono direttamente nelle celle in maniera simile ai sistemi pipeline; infatti i sistemi sistolici sono simili a tali sistemi, ma diversi in alcune caratteristiche.<br>
+* Gli **array sistolici** possono essere bidimensionali ed il flusso di dati può essere elaborato con diverse velocità e in diverse direzioni, quindi all'interno di essi fluiranno sia gli input che i risultati (Fig 3.10).<br>
+* Al contrario, in un **sistema pipeline** possono fluire solo i risultati.<br>
+
 Il flusso di dati negli array sistolici semplifica la logica di controllo ma non permette alle singole PE di andare in stallo, dunque se la larghezza di banda è insufficiente, l'intero array deve arrestarsi.
 
 ![Systolic Array](https://www.telesens.co/wp-content/uploads/2018/09/img_5ba82bde783ad.png)<p>__Fig 3.10 :__ Flusso di dati all'interno di un Systolic Array</p>
 
-All'interno della TPU ingegnerizzata da Google, un systolic array contiene fino a **256 × 256 = 65.536 ALU** totali. Ciò significa che un TPU può elaborare **65.536 moltiplicazioni e addizioni** di interi a 8 bit ogni ciclo.<br>
+All'interno della TPU ingegnerizzata da Google, un systolic array contiene fino a **256 × 256 = 65.536 ALU** totali. Ciò significa che un TPU può elaborare **65.536 moltiplicazioni e addizioni** di interi ad 8 bit ogni ciclo.<br>
 Durante l'esecuzione di questa enorme matrice moltiplicata, tutti i risultati intermedi vengono passati direttamente tra le **64K ALU** senza alcun accesso alla memoria, riducendo significativamente il consumo energetico e aumentando la produttività. Poiché la **TPU** funziona a 700 MHz, essa può arrivare fino ad una potenza di calcolo totale di **92TFlops**.<br><br>
 In confronto, una tipica **CPU RISC può eseguire solo una o due operazioni** aritmetiche per istruzione e le **GPU possono eseguire migliaia di operazioni** per istruzione. Con la **TPU, un singolo ciclo di un'istruzione può richiamare centinaia di migliaia di operazioni**.
 Questo vantaggio si riflette oltre che in termini prestazionali, anche in un vantaggio di consumi, infatti una TPU migliora il rapporto performance-per-watt di **83 volte** rispetto ad una CPU e **29 volte** rispetto ad una GPU.<br>
