@@ -35,7 +35,7 @@ Matematicamente le operazioni svolte dal neurone sono semplici funzioni con un i
 * **X** è l'input, che può essere un elemento del dataset o un uscita di un layer precedente
 * **B1** è il peso, questo ci dice quanto il parametro in input "pesa" sulla predizione in uscita
 * **B0** è il bias, ogni neurone ha il proprio bias, e indica quanto "pesa" il neurone rispetto a tutti gli altri nella network
-* **la funzione in blu** è la [funzione di Smigud](https://en.wikipedia.org/wiki/Sigmoid_function), che è la nostra funzione di attivazine
+* **la funzione in blu** è la [funzione di Smigud](https://en.wikipedia.org/wiki/Sigmoid_function), che è la nostra funzione di attivazione
 <br><br><br><br>
 ### 1.2.1 Computazione nel Deep Learning
 Abbiamo mostrato le basi di funzionamento di una rete neurale, ora vediamo nel dettaglio la **computazione** che un neurone effettua in una rete:
