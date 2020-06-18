@@ -18,7 +18,8 @@ Nel test di benchmark messo a punto in questa repository sfrutteremo questa cara
 
 
 ### 5.2.1 IMDb Dataset 
-<img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/imdb_dev.PNG" width="400"><br>
+<p align="center">
+<img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/imdb_dev.PNG" width="400"></p><br>
 Il benchmark consiste nel training di una rete neurale sul famoso [IMDb Dataset](https://www.tensorflow.org/datasets/catalog/imdb_reviews): un insieme di **50.000 recensioni** di film famosi catalogate come **"positive" o "negative"**.<br>
 Sono suddivise in 25.000 recensioni per l'addestramento e 25.000 per il testing, e ogni set è costituito da un 50% di recensioni negative e un 50% di recensioni positive.<br>
 Il dataset è già pre elaborato: le recensioni(sequenza di parole) sono state trasformate in sequenze di interi, dove ciascun intero simboleggia una specifica parola di un dizionario. Il codice seguente caricherà il dataset:
@@ -53,7 +54,8 @@ Un esempio di inizializzazione di una TPU strategy potrebbe essere:<br>
  tpu_strategy = tf.distribute.experimental.TPUStrategy(cluster_resolver)`
 
 ### 5.2.4 Keras
-<img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/keras.PNG" width="400"><br>
+<p align="center">
+<img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/keras.PNG" width="400"></p><br>
 Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal [framework Keras](https://keras.io/about/).<br>
 
 * `model.compile` viene utilizzata per configurare il modello andando a specificare la funzione di perdita, l'ottimizzazione e le metriche.
