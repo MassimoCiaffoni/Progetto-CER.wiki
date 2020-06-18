@@ -5,6 +5,7 @@ Lo scopo del progetto è quello di descrivere le principali caratteristiche e fu
 
 Nella wiki abbiamo sviluppato la ricerca dal punto di vista teorico, mentre nella repository abbiamo steso un semplice codice di benchmark per confrontare le prestazioni tra TPU GPU e CPU nel training di una rete neurale sul dataset IMDb.
 <br><br>
+![TPU v3](https://storage.googleapis.com/kaggle-media/tpu/tpuv3angle.jpg)
 ***
 
 ## Indice
