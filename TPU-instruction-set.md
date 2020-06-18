@@ -21,7 +21,7 @@ L'obbiettivo è quello di creare un'interfaccia tra TPU e CPU minimizzando le in
 L'istruzione `MatrixMultiply` è la più importante rappresentativa tra le altre, la sua struttura è composta da 12 bytes:<br>
 * **3 bytes** sono gli indirizzi dell'UB<br>
 * **2 bytes** indirizzi degli accumulatori<br>
-* **4 bytes** la lunghezza ??<br>
+* **4 bytes** la lunghezza dei dati di input<br>
 * il resto sono **opcode** e **flag**<br><br>
 
 ## 4.1 Bfloat16
