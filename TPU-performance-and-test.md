@@ -53,7 +53,7 @@ Un esempio di inizializzazione di una TPU strategy potrebbe essere:<br>
  tpu_strategy = tf.distribute.experimental.TPUStrategy(cluster_resolver)`
 
 ### 5.2.4 Keras
-<img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/keras.PNG" width="400">)<br>
+<img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/keras.PNG" width="400"><br>
 Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal [framework Keras](https://keras.io/about/).<br>
 
 * `model.compile` viene utilizzata per configurare il modello andando a specificare la funzione di perdita, l'ottimizzazione e le metriche.
