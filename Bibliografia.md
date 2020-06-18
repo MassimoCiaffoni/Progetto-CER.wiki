@@ -1,4 +1,4 @@
-# 6 Bibliografia 
+# Bibliografia 
 
 
 * [1] [https://cloud.google.com/tpu/docs/concepts](https://cloud.google.com/tpu/docs/concepts )  2020
