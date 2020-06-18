@@ -56,7 +56,7 @@ Un esempio di inizializzazione di una TPU strategy potrebbe essere:<br>
 ### 5.2.4 Keras
 <p align="center">
 <img src="https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/keras.PNG" width="400"></p><br>
-Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal [framework Keras](https://keras.io/about/).<br>
+Per poter effettuare il training sul nostro dataset abbiamo utilizzato le funzioni messe a disposizione dal <a href="https://keras.io/about/">framework Keras</a> .<br>
 
 * `model.compile` viene utilizzata per configurare il modello andando a specificare la funzione di perdita, l'ottimizzazione e le metriche.
 * `model.fit` è utilizzato per effettuare il training del modello di rete specificando i dati di test e valutazione, il numero di epoche con cui addestrare il modello (cioè il numero di iterazioni su tutti i dati x e y forniti), e il batch_size.
