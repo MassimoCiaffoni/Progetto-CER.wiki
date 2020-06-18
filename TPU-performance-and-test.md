@@ -75,7 +75,7 @@ I parametri utilizzati per effettuare il benchmark:<br>
 `n_words = 10000`<br>
 `dim_embedding = 256`<br>
 `EPOCHS = 20`<br>
-`BATCH_SIZE = 20`<br>
+`BATCH_SIZE = 2`<br>
 Il benchmark si basa sulla durata complessiva del training, poichè l'acceleratore che impiega meno tempo è quello computazionalmente più efficace.
 ### 5.3.1 TPU 
 Complessivamente il training della TPU ha impiegato all'incirca 1h e 10 minuti.
@@ -94,4 +94,7 @@ Il training della CPU non è stato completato perchè avrebbe impiegato troppo t
 ![](https://github.com/MassimoCiaffoni/Progetto-CER/blob/master/immagini/cpu-bench-result.PNG) <p> **Fig 5.3:** Risultati del test sulla CPU
 
 ## 5.4 Conclusioni
-Analizzando i risultati possiamo notare un notevole speed up da parte della TPU, rispetto sia a quanto ottenuto dalla  GPU (**+33%** speed up) che dalla CPU(**+70%** speed up)
+Nonostante il nostro dataset e il modello usato non siano ottimali per essere elaborati da una TPU, possiamo notare un notevole speed up da parte della TPU, rispetto sia a quanto ottenuto dalla  GPU (**+33%** speed up) che dalla CPU(**+70%** speed up).<br><br>
+Un modo per migliorare ancora lo speed up della TPU potrebbe essere quello di seguire le linee guida di Google ([performance guide](https://cloud.google.com/tpu/docs/performance-guide)) dove vengono consigliati diversi accorgimenti da tenere per ottimizzare il carico di lavoro per la TPU. Ad esempio utilizzando `BATCH_SIZE = 1024` le performance migliorano del 133% rispetto alla GPU e del 666% rispetto alla CPU.<br>
+[Altri test](https://towardsdatascience.com/when-to-use-cpus-vs-gpus-vs-tpus-in-a-kaggle-competition-9af708a8c3eb) mostrano come l'utilizzo della TPU porti ad un miglioramento delle performance ancora maggiore se il codice è particolarmente ottimizzato.<br>
+L'implementazione di un'architettura TPU quindi è molto conveniente in certe occasioni, ma bisogna sempre prestare molta attenzione all'ottimizzazione del codice che deve esserci dietro.
